@@ -1,11 +1,6 @@
+@import './styles/g360-tokens.css';
 /* G360 Custom Styles - No Tailwind */
 :root {
-  --g360-bg: #0b1220;
-  --g360-surface: #151e2e;
-  --g360-accent: #00d084;
-  --g360-text: #f0f4f8;
-  --g360-muted: #94a3b8;
-  --g360-border: rgba(255, 255, 255, 0.1);
   --bs-body-bg: #0b1220;
   --bs-body-color: #f0f4f8;
 }

@@ -1,34 +1,14 @@
+@import './../src/styles/g360-tokens.css';
 /* G360 Theme - Day Calculator */
 :root {
-  /* Colors - Dark Theme (Default) */
-  --g360-bg: #0b1220;
-  --g360-surface: #151e2e;
-  --g360-accent: #00d084;
   --g360-accent-dark: #00796B;
-  --g360-text: #f0f4f8;
-  --g360-muted: #94a3b8;
-  --g360-border: rgba(255, 255, 255, 0.1);
   --bs-body-bg: #0b1220;
   --bs-body-color: #f0f4f8;
-
   /* Status Colors */
   --g360-status-holiday: #ef4444;
   --g360-status-saturday: #3b82f6;
   --g360-status-working: #22c55e;
   --g360-status-bg-opacity: 80%;
-
-  /* Effects */
-  --g360-glass: rgba(21, 30, 46, 0.75);
-  --g360-blur: 16px;
-  --g360-rounded: 16px;
-
-  /* Spacing Scale */
-  --g360-space-xs: 4px;
-  --g360-space-sm: 8px;
-  --g360-space-md: 16px;
-  --g360-space-lg: 24px;
-  --g360-space-xl: 32px;
-
   /* Typography - G360 Standard */
   --g360-font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --g360-font-h1: 1.5rem;
@@ -41,16 +21,9 @@
 /* Light Theme - Auto detect */
 @media (prefers-color-scheme: light) {
   :root {
-    --g360-bg: #ffffff;
-    --g360-surface: #f5f5f5;
-    --g360-accent: #00d084;
-    --g360-text: #1f2937;
-    --g360-muted: #6b7280;
-    --g360-border: rgba(0, 0, 0, 0.1);
-    --bs-body-bg: #ffffff;
-    --bs-body-color: #1f2937;
-    --g360-glass: rgba(255, 255, 255, 0.75);
-  }
+  --bs-body-bg: #ffffff;
+  --bs-body-color: #1f2937;
+}
 }
 
 body {
