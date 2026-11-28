@@ -142,6 +142,15 @@ body {
   padding: 1rem;
 }
 
+/* Iconos SVG inline: 1em cuadrado y color heredado del texto (fill por defecto del SVG es negro) */
+.icon {
+  width: 1em;
+  height: 1em;
+  flex: 0 0 auto;
+  fill: currentColor;
+  vertical-align: -0.125em;
+}
+
 /* Forms - G360 Standard */
 .g360-input, .form-control {
   width: 100%;

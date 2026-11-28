@@ -224,5 +224,33 @@ function existsDist(p) {
   return existsSync(p)
 }
 
+// (11) .icon estilado y svg.icon con viewBox en src/
+function normCss(t) {
+  return stripComments(t).replace(/\s+/g, ' ').toLowerCase()
+}
+let iconRuleOk = false
+let svgViewBoxOk = true
+for (const f of files) {
+  const low = f.toLowerCase()
+  if (!low.endsWith('.css') && !low.endsWith('.svelte')) continue
+  const t = normCss(read(f))
+  const iconBlocks = [...t.matchAll(/\.icon\s*\{[^}]*\}/g)]
+  for (const b of iconBlocks) {
+    const body = b[0]
+    if (/width\b/.test(body) && /height\b/.test(body) && /fill\b/.test(body)) iconRuleOk = true
+  }
+  if (low.endsWith('.svelte')) {
+    const svgBlocks = [...t.matchAll(/<svg[^>]*>/g)]
+    for (const s of svgBlocks) {
+      if (/class\s*=\s*["'][^"']*\bicon\b[^"']*["']/.test(s[0]) && !/viewbox/.test(s[0])) {
+        svgViewBoxOk = false
+        check(false, `${f}: <svg class="icon" sin viewBox`)
+      }
+    }
+  }
+}
+check(iconRuleOk, 'falta regla .icon con width, height y fill en src/')
+check(svgViewBoxOk, 'falta viewBox en algún <svg class="icon" de src/')
+
 console.log(fail === 0 ? 'check:ui OK' : `check:ui FALLO ${fail} error(es)`)
 process.exit(fail === 0 ? 0 : 1)
