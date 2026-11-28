@@ -36,7 +36,7 @@
       <div class="modal-header">
         <h2>Feriados {currentYear} - {currentYear + 1}</h2>
         <button class="btn-close" onclick={() => isOpen = false} aria-label="Cerrar">
-          <i class="bi bi-x-lg"></i>
+          <svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true"><path d="M13 4.93 10.93 7l2.07 2.07L13 11.14l-2.07 2.07L10.93 13l2.07-2.07L8.86 9l2.07-2.07zM13 21c4.41 0 8-3.59 8-8s-3.59-8-8-8-8 3.59-8 8 3.59 8 8 8zm0-18c5.52 0 10 4.48 10 10s-4.48 10-10 10-10-4.48-10-10 4.48-10 10-10z"/></svg>
         </button>
       </div>
       <div class="modal-body">
@@ -66,7 +66,7 @@
     justify-content: space-between;
     padding: 10px 12px;
     background-color: var(--g360-bg);
-    border-radius: 8px;
+    border-radius: var(--g360-radius-sm);
     border: 1px solid var(--g360-border);
     margin-bottom: 8px;
   }

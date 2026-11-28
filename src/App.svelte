@@ -512,7 +512,7 @@
       <header class="pb-4 mb-5 border-b">
         <div class="d-flex align-items-center justify-content-between">
           <div class="d-flex align-items-center gap-3">
-            <LogoG360 variant={darkMode ? 'dark' : 'light'} class="logo-sm" aria-hidden="true" />
+            <LogoG360 class="logo-sm" aria-hidden="true" />
             <h1 class="app-title mb-0">CALCULADORA DE DÍAS</h1>
           </div>
           <div class="d-flex align-items-center">
@@ -524,9 +524,9 @@
               aria-live="polite"
             >
               {#if darkMode}
-                <i class="bi bi-sun" aria-hidden="true"></i>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 19v2c0 .55-.45 1-1 1s-1-.45-1-1v-2c0-.55.45-1 1-1s1 .45 1 1zM16.5 10c0 .55-.45 1-1 1h-2c-.55 0-1 .45-1 1s.45 1 1 1h2c.55 0 1-.45 1-1s-.45-1-1-1zM9.35 1.58c-.21-.21-.51-.21-.71 0L6 4.59c-.21.21-.21.51 0 .71l2.64 2.64c.21.21.51.21.71 0s.21-.51 0-.71L9.35 1.58zM17.29 19.71c.21.21.51.21.71 0l2.64-2.64c.21-.21.21-.51 0-.71s-.51-.21-.71 0l-2.64 2.64c-.21.21-.21.51 0 .71zM4.59 17.29c-.21.21-.21.51 0 .71l2.64 2.64c.21.21.51.21.71 0s.21-.51 0-.71l-2.64-2.64c-.21-.21-.51-.21-.71 0zM14.93 2.93c.21-.21.51-.21.71 0l1.42 1.42c.21.21.21.51 0 .71s-.51.21-.71 0l-1.42-1.42c-.21-.21-.21-.51 0-.71zM20.71 7.04c.21-.21.51-.21.71 0l1.42 1.42c.21.21.21.51 0 .71s-.51.21-.71 0l-1.42-1.42c-.21-.21-.21-.51 0-.71zM12.5 16.43c-.21-.21-.51-.21-.71 0l-1.42 1.42c-.21.21-.21.51 0 .71s.51.21.71 0l1.42-1.42c.21-.21.21-.51 0-.71zM3.43 7.5c-.21-.21-.51-.21-.71 0L1.29 8.92c-.21.21-.21.51 0 .71s.51.21.71 0l1.42-1.42c.21-.21.21-.51 0-.71zM15.07 3.93c-.21-.21-.51-.21-.71 0l-1.42 1.42c-.21.21-.21.51 0 .71s.51.21.71 0l1.42-1.42c.2-.21.2-.51 0-.71z"/></svg>
               {:else}
-                <i class="bi bi-moon-stars" aria-hidden="true"></i>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-2.86 0-5.22-2.36-5.59-5.24-.19-1.49-1.52-2.65-3.01-2.65-.96 0-1.83.38-2.47 1.01-.69-.72-1.73-1.18-2.89-1.18C2.01 9.63 0 11.64 0 13.82c0 1.61.99 3.02 2.47 3.73-1.32.4-2.25 1.57-2.25 2.99 0 1.61 1.31 2.92 2.92 2.92 1.42 0 2.69-1.13 2.92-2.54.45.79 1.32 1.34 2.31 1.34C8.69 19.56 11 17.22 11 14.25c0-1.29-.48-2.49-1.28-3.37 1.19-.38 2.04-1.39 2.28-2.65z"/></svg>
               {/if}
             </button>
           </div>
@@ -544,7 +544,7 @@
         <div class="card-header d-flex align-items-center justify-content-between">
           <h2>Acciones Rápidas</h2>
           <button class="btn-collapse" onclick={() => quickActionsCollapsed = !quickActionsCollapsed} aria-label={quickActionsCollapsed ? 'Expandir acciones rápidas' : 'Colapsar acciones rápidas'} aria-expanded={!quickActionsCollapsed}>
-            <i class="bi {quickActionsCollapsed ? 'bi-chevron-down' : 'bi-chevron-up'}"></i>
+            {#if quickActionsCollapsed}<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.01 11H4c-.55 0-1 .45-1 1s.45 1 1 1h12.01c.55 0 1-.45 1-1s-.45-1-1-1z"/></svg>{:else}<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.5 4h-1l-0.14 0.01c-0.16 0-0.31 0.07-0.42 0.2l-0.62 0.62c-0.21 0.21-0.29 0.49-0.29 0.77s0.08 0.56 0.29 0.77l0.62 0.62c0.21 0.21 0.49 0.29 0.77 0.29s0.56-0.08 0.77-0.29l0.62-0.62c0.21-0.21 0.29-0.49 0.29-0.77s-0.08-0.56-0.29-0.77L11.64 4.21c-0.11-0.13-0.26-0.2-0.42-0.2H11c-0.55 0-1 0.45-1 1s0.45 1 1 1z"/></svg>{/if}
           </button>
         </div>
         <div class="card-body" class:collapse={quickActionsCollapsed}>
@@ -633,7 +633,7 @@ type="text"
             onblur={(e) => { formatDateInput(e.currentTarget, row); calculateForRow(row, 'fecha', true) }}
            >
           <button class="btn-input-action" onclick={() => clearRow(row)} title="Limpiar campos">
-            <i class="bi bi-eraser"></i>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8c0-1.1 0.9-2 2-2h6c1.1 0 2 0.9 2 2v2c0 1.1-0.9 2-2 2H7c-1.1 0-2-0.9-2-2V8zm9 6c0 1.1-0.9 2-2 2H7c-1.1 0-2-0.9-2-2v-6c0-1.1 0.9-2 2-2h6c1.1 0 2 0.9 2 2v6z"/></svg>
           </button>
           <!-- svelte-ignore a11y_label_has_associated_control -->
           <label class="input-label">Fecha</label>
@@ -667,11 +667,11 @@ type="text"
         <div class="calc-cell btn-cell">
           {#if i === rows.length - 1}
             <button class="btn-add" onclick={() => addRow()} title="Añadir fila (Ctrl+N)"> 
-              <i class="bi bi-plus-circle"></i>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3h-4v16h8v-3c0-1.1-0.9-2-2-2zM5 17V8c0-1.1-0.9-2-2-2H3c-1.1 0-2 0.9-2 2v12c0 1.1 0.9 2 2 2h2c1.1 0 2-0.9 2-2zm-2 0V8c0-1.1-0.9-2-2-2H3c-1.1 0-2 0.9-2 2v12c0 1.1 0.9 2 2 2h2c1.1 0 2-0.9 2-2z"/></svg>
             </button>
           {:else}
             <button class="btn-remove" onclick={() => removeRow(row.id)} title="Eliminar"> 
-              <i class="bi bi-dash-circle"></i>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4c-1.1 0-2 0.9-2 2v6c0 1.1 0.9 2 2 2h16c1.1 0 2-0.9 2-2v-6c0-1.1-0.9-2-2-2zM6 19c0 1.1 0.9 2 2 2h2c1.1 0 2-0.9 2-2v-2H6v2zM18 19c0 1.1 0.9 2 2 2h2c1.1 0 2-0.9 2-2v-2h-8v2zM6 9c0 1.1 0.9 2 2 2h2c1.1 0 2-0.9 2-2V7c0-1.1-0.9-2-2-2H8c-1.1 0-2 0.9-2 2v2zm6 10c0 1.1 0.9 2 2 2h2c1.1 0 2-0.9 2-2v-6h-8v6zm2-22c0-1.1-0.9-2-2-2H8c-1.1 0-2 0.9-2 2v2c0 1.1 0.9 2 2 2h2c1.1 0 2-0.9 2-2v-2zm14 16c0 1.1-0.9 2-2 2h-2c-1.1 0-2-0.9-2-2v-6h8v6z"/></svg>
             </button>
           {/if}
         </div>
@@ -688,23 +688,23 @@ type="text"
         <div class="card-body">
           <div class="actions-row">
             <button class="btn-primary" onclick={() => exportXLSX()} title="Descargar en Excel (Ctrl+E)" aria-label="Descargar resultados en formato Excel">
-              <i class="bi bi-file-earmark-excel me-1" aria-hidden="true"></i> XLSX
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6c-1.1 0-2 0.9-2 2v16c0 1.1 0.9 2 2 2h12c1.1 0 2-0.9 2-2V8l-6-6zm4 14c0 1.1-0.9 2-2 2H8c-1.1 0-2-0.9-2-2V4c0-1.1 0.9-2 2-2h12c1.1 0 2 0.9 2 2v14zM7 9l1.41-1.41L11 9.41V19c0 1.1 0.9 2 2 2h5c-1.1 0-2-0.9-2-2h-1.41l-2.59-2.58L11 14.58V11h1.17l2.59 2.58z"/></svg> XLSX
             </button>
             <button class="btn-secondary" onclick={() => copyResults()} title="Copiar resultados" aria-label="Copiar resultados al portapapeles">
-              <i class="bi bi-clipboard me-1" aria-hidden="true"></i> Copiar
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5H8c-1.1 0-2 0.9-2 2v14c0 1.1 0.9 2 2 2h8c1.1 0 2-0.9 2-2V7c0-1.1-0.9-2-2-2zM7 7h6v6H7zm4-2c-0.55 0-1 0.45-1 1s0.45 1 1 1 1-0.45 1-1-0.45-1-1-1z"/></svg> Copiar
             </button>
             <button class="btn-theme" onclick={() => showHolidays = true} title="Ver lista de feriados" aria-label="Abrir lista de feriados">
-              <i class="bi bi-calendar3 me-1" aria-hidden="true"></i> Feriados
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3h-1V1c-0.55 0-1 0.45-1 1v1H8c-1.1 0-2 0.9-2 2v14c0 1.1 0.9 2 2 2h11c1.1 0 2-0.9 2-2V5c0-1.1-0.9-2-2-2zM5 5h14v2H5zm16 14H5V9h14z"/></svg> Feriados
             </button>
             <button class="btn-danger" onclick={() => clearAll()} title="Limpiar todos los campos (Ctrl+L)" aria-label="Limpiar todos los campos de cálculo">
-              <i class="bi bi-trash me-1" aria-hidden="true"></i> Limpiar
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 19c0 1.1 0.9 2 2 2h8c1.1 0 2-0.9 2-2V7c0-1.1-0.9-2-2-2H6c-1.1 0-2 0.9-2 2v12zm2.5-6c0 1.1 0.9 2 2 2h3c1.1 0 2-0.9 2-2v-3c0-1.1-0.9-2-2-2h-3c-1.1 0-2 0.9-2 2zm2.5-4c0-1.1 0.9-2 2-2h3c1.1 0 2-0.9 2-2v-3c0-1.1-0.9-2-2-2h-3c-1.1 0-2 0.9-2 2v3z"/></svg> Limpiar
             </button>
           </div>
 
           <div class="leyenda d-flex align-items-center gap-3 mt-5 pt-3 border-t">
-            <span class="leyenda-item"><span class="color-box status-holiday-legend"></span> Feriado / Domingo</span>
-            <span class="leyenda-item"><span class="color-box status-saturday-legend"></span> Sábado</span>
-            <span class="leyenda-item"><span class="color-box status-working-legend"></span> Día hábil</span>
+            <span class="leyenda-item"><span class="leyenda-chip status-holiday-chip"></span> Feriado / Domingo</span>
+            <span class="leyenda-item"><span class="leyenda-chip status-saturday-chip"></span> Sábado</span>
+            <span class="leyenda-item"><span class="leyenda-chip status-working-chip"></span> Día hábil</span>
           </div>
 
       </div>
@@ -736,64 +736,6 @@ type="text"
   ==========================================
 -->
 <style>
-  :root {
-    --g360-bg: #0b1220;
-    --g360-surface: #151e2e;
-    --g360-text: #f0f4f8;
-    --g360-muted: #94a3b8;
-    --g360-border: #1e293b;
-    --g360-status-holiday: #ef4444; /* Rojo */
-    --g360-status-saturday: #3b82f6; /* Azul */
-    --g360-status-working: #22c55e; /* Verde */
-    --g360-status-bg-opacity: 85%;
-    --g360-accent: #00d084;
-    --g360-accent-dark: #00796B;
-    --g360-space-xs: 4px;
-    --g360-space-sm: 8px;
-    --g360-space-md: 16px;
-    --g360-space-lg: 24px;
-    --g360-space-xl: 32px;
-    --bs-body-bg: #0b1220;
-    --g360-font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    --g360-font-h1: 1.5rem;
-    --g360-font-h2: 0.875rem;
-    --g360-font-body: 0.875rem;
-    --g360-font-sm: 0.75rem;
-    --g360-font-micro: 0.625rem;
-    --g360-blur: 16px;
-  }
-
-  :global(html.dark) {
-    --g360-bg: #0b1220;
-    --g360-surface: #151e2e;
-    --g360-text: #f0f4f8;
-    --g360-muted: #94a3b8;
-    --g360-border: #1e293b;
-    --g360-status-holiday: #ef4444;
-    --g360-status-saturday: #3b82f6;
-    --g360-status-working: #22c55e;
-    --g360-status-bg-opacity: 80%;
-    --g360-accent-dark: #00796B;
-    --g360-accent: #00d084;
-    --g360-glass: rgba(21, 30, 46, 0.75);
-  }
-
-  :global(html:not(.dark)) {
-    --g360-bg: #ffffff;
-    --g360-surface: #f8fafc;
-    --g360-text: #0f172a;
-    --g360-muted: #334155; /* Contraste mejorado para etiquetas */
-    --g360-border: #94a3b8; /* Borde más visible en layout */
-    --g360-status-holiday: #ef4444;
-    --g360-status-saturday: #3b82f6;
-    --g360-status-working: #22c55e;
-    --g360-status-bg-opacity: 85%;
-    --g360-muted: #64748b; /* Mejor contraste en tema claro */
-    --g360-accent-dark: #00796B;
-    --g360-accent: #00d084;
-    --g360-glass: rgba(255, 255, 255, 0.7);
-  }
-
   .table-responsive {
     overflow-x: auto;
   }
@@ -802,7 +744,7 @@ type="text"
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: 12px;
+    border-radius: var(--g360-radius-md);
     border: 1px solid var(--g360-border);
     background: transparent;
     color: var(--g360-text);
@@ -815,7 +757,6 @@ type="text"
     border-color: var(--g360-accent);
     color: var(--g360-accent);
     transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(0, 208, 132, 0.15);
   }
 
   .btn-theme:active {
@@ -845,7 +786,7 @@ type="text"
     text-align: center;
     background: transparent;
     border: 1px solid var(--g360-border);
-    border-radius: 8px;
+    border-radius: var(--g360-radius-sm);
     color: var(--g360-text);
     font-size: 0.8rem;
     font-family: var(--g360-font-family);
@@ -854,13 +795,13 @@ type="text"
     transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
     position: relative;
     overflow: hidden;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    box-shadow: var(--g360-shadow-xs);
   }
 
   .g360-btn-quick:hover {
     border-color: var(--g360-accent);
     background: color-mix(in srgb, var(--g360-accent), transparent 90%);
-    box-shadow: 0 2px 8px color-mix(in srgb, var(--g360-accent), transparent 80%);
+    box-shadow: var(--g360-shadow-accent);
     transform: translateY(-1px);
   }
 
@@ -869,36 +810,30 @@ type="text"
     background: color-mix(in srgb, var(--g360-accent), transparent 70%);
   }
 
-  /* Estilo para los botones rápidos en tema claro para mayor visibilidad */
-  :global(html:not(.dark)) .g360-btn-quick {
-    background: #fff;
-    border-color: #cbd5e1;
-  }
-
   /* Efecto Glow para botones activos según estado — más elegante */
   .g360-btn-quick.active {
-    background: color-mix(in srgb, var(--g360-accent), black 10%);
+    background: var(--g360-accent);
     border-color: var(--g360-accent);
-    color: var(--g360-bg);
+    color: var(--g360-on-accent);
     font-weight: 600;
     transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(0, 208, 132, 0.25);
+    box-shadow: var(--g360-shadow-accent);
   }
   .g360-btn-quick.active.status-holiday {
     background: var(--g360-status-holiday);
     border-color: var(--g360-status-holiday);
-    box-shadow: 0 4px 14px color-mix(in srgb, var(--g360-status-holiday), transparent 50%);
+    box-shadow: var(--g360-shadow-accent);
   }
   .g360-btn-quick.active.status-saturday {
     background: var(--g360-status-saturday);
     border-color: var(--g360-status-saturday);
-    box-shadow: 0 4px 14px color-mix(in srgb, var(--g360-status-saturday), transparent 50%);
+    box-shadow: var(--g360-shadow-accent);
   }
   .g360-btn-quick.active.status-working {
     background: var(--g360-status-working);
     border-color: var(--g360-status-working);
-    box-shadow: 0 4px 14px color-mix(in srgb, var(--g360-status-working), transparent 50%);
-    color: var(--g360-bg);
+    box-shadow: var(--g360-shadow-accent);
+    color: var(--g360-on-accent);
   }
   .g360-btn-quick.active.status-holiday,
   .g360-btn-quick.active.status-saturday {
@@ -917,13 +852,9 @@ type="text"
     transition: background 0.3s, color 0.3s;
   }
 
-  /* Header Glass Effect */
   header {
-    backdrop-filter: blur(var(--g360-blur, 16px));
-    -webkit-backdrop-filter: blur(var(--g360-blur, 16px));
-    background: var(--g360-glass, rgba(21, 30, 46, 0.75));
-    border-bottom:1px solid var(--g360-border);
-    padding: var(--g360-space-md, 16px) 0;
+    border-bottom: 1px solid var(--g360-border);
+    padding: var(--g360-space-md) 0;
   }
 
   .app-title {
@@ -995,62 +926,45 @@ type="text"
     box-sizing: border-box;
   }
 
-  /* Estilos mejorados para los items de la lista de feriados (Modal) */
-  :global(.holiday-item) {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 10px 12px;
-    background-color: var(--g360-bg);
-    border-radius: 8px;
-    border: 1px solid var(--g360-border);
-    margin-bottom: 8px;
-    box-sizing: border-box;
-  }
-
-  :global(.holiday-date) {
-    color: var(--g360-status-holiday);
-    font-size: 0.85rem;
-    font-weight: 600;
-    letter-spacing: 0.02em;
-  }
-
-  :global(.holiday-name) {
-    font-size: var(--g360-font-body);
-    color: var(--g360-text);
-    font-family: 'Inter', sans-serif;
-    text-align: right;
-  }
-
-  /* Estados de colores para resultados */
+  /* Estados de colores para resultados (tokens de estado) */
   .status-holiday {
-    background-color: color-mix(in srgb, var(--g360-status-holiday), transparent var(--g360-status-bg-opacity)) !important;
+    background-color: var(--g360-status-holiday-bg) !important;
     border-color: var(--g360-status-holiday) !important;
-    color: var(--g360-status-holiday) !important;
+    color: var(--g360-status-holiday-ink) !important;
   }
-  
+
   .status-saturday {
-    background-color: color-mix(in srgb, var(--g360-status-saturday), transparent var(--g360-status-bg-opacity)) !important;
+    background-color: var(--g360-status-saturday-bg) !important;
     border-color: var(--g360-status-saturday) !important;
-    color: var(--g360-status-saturday) !important;
+    color: var(--g360-status-saturday-ink) !important;
   }
 
   .status-working {
-    background-color: color-mix(in srgb, var(--g360-status-working), transparent var(--g360-status-bg-opacity)) !important;
+    background-color: var(--g360-status-working-bg) !important;
     border-color: var(--g360-status-working) !important;
-    color: var(--g360-status-working) !important;
+    color: var(--g360-status-working-ink) !important;
   }
 
-  /* Estilos para los color-box de la leyenda */
-  .color-box {
-    display: inline-block;
-    width: 12px;
-    height: 12px;
-    border-radius: 3px;
-    margin-right: 5px;
-    vertical-align: middle;
+  /* Estilos para los chips de la leyenda (tokens de estado: bg e ink) */
+  .leyenda-chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border-radius: var(--g360-radius-md);
+    font-size: 0.65rem;
+    font-weight: 600;
   }
 
+  /* Container */
+  .container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 1rem;
+  }
+
+  /* Container */
   .container {
     max-width: 800px;
     margin: 0 auto;
@@ -1064,15 +978,15 @@ type="text"
   .g360-card {
     background: var(--g360-surface);
     border: 1px solid var(--g360-border);
-    border-radius: 12px;
+    border-radius: var(--g360-radius-md);
     overflow: hidden;
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    box-shadow: var(--g360-shadow-md);
     transition: transform 0.2s ease, box-shadow 0.2s ease;
   }
 
   .g360-card:hover {
     transform: translateY(-2px);
-    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    box-shadow: var(--g360-shadow-lg);
   }
 
   /*
@@ -1240,8 +1154,7 @@ type="text"
   .g360-input:focus {
     outline: none;
     border-color: var(--g360-accent);
-    box-shadow: 0 0 0 4px color-mix(in srgb, var(--g360-accent), transparent 85%),
-                inset 0 1px 2px rgba(0, 0, 0, 0.05);
+    box-shadow: var(--g360-ring-accent);
   }
   .g360-input:disabled {
     opacity: 0.5;
@@ -1281,7 +1194,7 @@ type="text"
     align-items: center;
     justify-content: center;
     border: none;
-    border-radius: 8px;
+    border-radius: var(--g360-radius-sm);
     cursor: pointer;
     font-size: 1.25rem;
   }
@@ -1292,7 +1205,7 @@ type="text"
   }
   .btn-add:hover {
     transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(0, 208, 132, 0.3);
+    box-shadow: var(--g360-shadow-accent);
   }
   .btn-add:active {
     transform: scale(0.92);
@@ -1304,7 +1217,7 @@ type="text"
   }
   .btn-remove:hover {
     transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+    box-shadow: var(--g360-shadow-accent);
   }
   .btn-remove:active {
     transform: scale(0.92);
@@ -1354,7 +1267,7 @@ type="text"
   .g360-card-thin {
     background: var(--g360-surface);
     border: 1px solid var(--g360-border);
-    border-radius: 8px;
+    border-radius: var(--g360-radius-sm);
   }
 
   .card-body-thin {
@@ -1375,14 +1288,14 @@ type="text"
     background: var(--g360-bg);
     color: var(--g360-text);
     border: 1px solid var(--g360-border);
-    border-radius: 8px;
+    border-radius: var(--g360-radius-sm);
     padding: 0.5rem 0.75rem;
   }
 
   /* Estilos para el control de formulario cuando está en foco */
   .form-control:focus {
     border-color: var(--g360-accent);
-    box-shadow: 0 0 0 2px rgba(0, 208, 132, 0.2);
+    box-shadow: var(--g360-ring-accent);
   }
 
   /* Estilos para el placeholder del control de formulario */
@@ -1401,14 +1314,14 @@ type="text"
 
   .form-check-input:hover {
     border-color: var(--g360-accent);
-    box-shadow: 0 0 0 2px color-mix(in srgb, var(--g360-accent), transparent 85%);
+    box-shadow: var(--g360-ring-accent);
   }
 
   /* Estilos para el input de checkbox/switch cuando está marcado */
   .form-check-input:checked {
     background-color: var(--g360-accent);
     border-color: var(--g360-accent);
-    box-shadow: 0 0 0 2px color-mix(in srgb, var(--g360-accent), transparent 70%);
+    box-shadow: var(--g360-ring-accent);
   }
 
   /* Estilos específicos para el switch */
@@ -1418,7 +1331,7 @@ type="text"
 
   /* Estilos base para todos los botones */
   .btn {
-    border-radius: 8px;
+    border-radius: var(--g360-radius-sm);
     font-weight: 600;
     padding: 0.6rem 1.25rem;
     transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
@@ -1457,7 +1370,7 @@ type="text"
 
   .btn-success:hover {
     transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(0, 208, 132, 0.3);
+    box-shadow: var(--g360-shadow-accent);
   }
 
   .btn-success:active {
@@ -1537,7 +1450,7 @@ type="text"
 
   .btn-primary:hover {
     transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(0, 208, 132, 0.3);
+    box-shadow: var(--g360-shadow-accent);
   }
 
   .btn-primary:active {
@@ -1558,7 +1471,7 @@ type="text"
     border-color: var(--g360-accent);
     color: var(--g360-accent);
     transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(0, 208, 132, 0.15);
+    box-shadow: var(--g360-shadow-sm);
   }
 
   .btn-secondary:active {
@@ -1567,17 +1480,17 @@ type="text"
 
   /* Estilos para botones de peligro */
   .btn-danger {
-    background: color-mix(in srgb, #ef4444, transparent 10%);
-    color: white;
+    background: var(--g360-status-holiday);
+    color: var(--g360-status-on);
     border: none;
     cursor: pointer;
     transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
   .btn-danger:hover {
-    background: #ef4444;
+    background: var(--g360-error);
     transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+    box-shadow: var(--g360-shadow-accent);
   }
 
   .btn-danger:active {
@@ -1613,17 +1526,20 @@ type="text"
     padding-top: 10px;
   }
 
-  /* Colores específicos para los color-box de la leyenda */
-  .status-holiday-legend {
-    background-color: var(--g360-status-holiday);
+  /* Colores específicos para los chips de la leyenda (bg e ink por estado) */
+  .status-holiday-chip {
+    background-color: var(--g360-status-holiday-bg);
+    color: var(--g360-status-holiday-ink);
   }
 
-  .status-saturday-legend {
-    background-color: var(--g360-status-saturday);
+  .status-saturday-chip {
+    background-color: var(--g360-status-saturday-bg);
+    color: var(--g360-status-saturday-ink);
   }
 
-  .status-working-legend {
-    background-color: var(--g360-status-working);
+  .status-working-chip {
+    background-color: var(--g360-status-working-bg);
+    color: var(--g360-status-working-ink);
   }
 
   .app-footer {

@@ -1,83 +1,122 @@
 /* ============================================
  * G360 Design Tokens
- * Generado por `g360 tokens` — no editar a mano.
- * Skill: moderno | acento: emerald | tema: dark
- *
- * Tema: `color-scheme` decide. `dark light` = sigue al sistema.
- * Toggle manual: <html data-theme="light"> (o "dark").
+ * Versionado en repo (src/styles/g360-tokens.css)
+ * Fuente única de tokens: sin light-dark, sin data-theme.
+ * El tema se controla con la clase .dark en <html>.
  * ============================================ */
 
+/* === Light theme === */
 :root {
-  color-scheme: dark light;
+  --g360-bg: #ffffff;
+  --g360-surface: #f8fafc;
+  --g360-surface-alt: #eef2f7;
+  --g360-surface-zebra: #f1f5f9;
+  --g360-border: #cbd5e1;
+  --g360-border-strong: #94a3b8;
+  --g360-text: #1e293b;
+  --g360-muted: #475569;
+  --g360-accent: #047857;
+  --g360-accent-hover: #065f46;
+  --g360-on-accent: #ffffff;
+  --g360-accent-soft: rgba(4, 120, 87, 0.12);
+  --g360-error: #dc2626;
+  --g360-warning: #b45309;
+  --g360-success: #15803d;
+  --g360-info: #0369a1;
 
-  --g360-bg: #0b1220;
-  --g360-bg: light-dark(#ffffff, #0b1220);
-  --g360-surface: #151e2e;
-  --g360-surface: light-dark(#f8fafc, #151e2e);
-  --g360-surface-alt: #1c2941;
-  --g360-surface-alt: light-dark(#eef2f7, #1c2941);
-  --g360-overlay: rgba(11, 18, 32, 0.90);
-  --g360-overlay: light-dark(rgba(255, 255, 255, 0.92), rgba(11, 18, 32, 0.90));
-  --g360-border: rgba(255, 255, 255, 0.10);
-  --g360-border: light-dark(rgba(0, 0, 0, 0.10), rgba(255, 255, 255, 0.10));
-  --g360-border-strong: rgba(255, 255, 255, 0.18);
-  --g360-border-strong: light-dark(rgba(0, 0, 0, 0.18), rgba(255, 255, 255, 0.18));
-  --g360-text: #f0f4f8;
-  --g360-text: light-dark(#1e293b, #f0f4f8);
-  --g360-text-muted: #94a3b8;
-  --g360-text-muted: light-dark(#64748b, #94a3b8);
-  --g360-muted: #94a3b8;
-  --g360-text-inverse: #0b1220;
-  --g360-text-inverse: light-dark(#ffffff, #0b1220);
-  --g360-accent: #00d084;
-  --g360-accent: light-dark(#047857, #00d084);
-  --g360-accent-strong: #047857;
-  --g360-accent-bright: #34d399;
-  --g360-accent-bright: light-dark(#00d084, #34d399);
-  --g360-accent-soft: rgba(0, 208, 132, 0.12);
-  --g360-accent-hover: #34d399;
-  --g360-accent-hover: light-dark(#047857, #34d399);
-  --g360-on-accent: #06281c;
-  --g360-on-accent: light-dark(#ffffff, #06281c);
-  --g360-success: #22c55e;
-  --g360-success: light-dark(#15803d, #22c55e);
-  --g360-warning: #f59e0b;
-  --g360-warning: light-dark(#b45309, #f59e0b);
-  --g360-error: #ef4444;
-  --g360-error: light-dark(#dc2626, #ef4444);
-  --g360-info: #3b82f6;
-  --g360-info: light-dark(#0369a1, #3b82f6);
-  --g360-glass: rgba(21, 30, 46, 0.75);
-  --g360-glass: light-dark(rgba(255, 255, 255, 0.75), rgba(21, 30, 46, 0.75));
-  --g360-blur: 16px;
+  --g360-status-holiday: var(--g360-error);
+  --g360-status-saturday: var(--g360-warning);
+  --g360-status-working: var(--g360-success);
+  --g360-status-on: #ffffff;
+  --g360-status-holiday-ink: #b91c1c;
+  --g360-status-saturday-ink: #92400e;
+  --g360-status-working-ink: #166534;
+  --g360-status-holiday-bg: color-mix(in srgb, var(--g360-status-holiday) 12%, var(--g360-surface) 88%);
+  --g360-status-saturday-bg: color-mix(in srgb, var(--g360-status-saturday) 12%, var(--g360-surface) 88%);
+  --g360-status-working-bg: color-mix(in srgb, var(--g360-status-working) 12%, var(--g360-surface) 88%);
+
+  --g360-scrim: rgba(15, 23, 42, 0.55);
+
+  --g360-shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.08);
+  --g360-shadow-sm: 0 2px 4px rgba(15, 23, 42, 0.12);
+  --g360-shadow-md: 0 4px 12px -2px rgba(15, 23, 42, 0.14), 0 2px 4px -2px rgba(15, 23, 42, 0.08);
+  --g360-shadow-lg: 0 10px 15px -3px rgba(15, 23, 42, 0.16), 0 4px 6px -2px rgba(15, 23, 42, 0.10);
+  --g360-shadow-accent: 0 4px 12px rgba(4, 120, 87, 0.30);
+  --g360-ring-accent: 0 0 0 2px rgba(4, 120, 87, 0.30), 0 0 0 4px rgba(4, 120, 87, 0.18);
+  --g360-press: inset 0 2px 4px rgba(15, 23, 42, 0.20);
+
   --g360-radius: 16px;
-  --g360-rounded: 16px;
+  --g360-radius-md: 12px;
   --g360-radius-sm: 8px;
-  --g360-font: system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --g360-font-mono: 'JetBrains Mono', 'Consolas', monospace;
-  --g360-font-size: 14px;
+  --g360-radius-pill: 999px;
+
   --g360-space-xs: 4px;
   --g360-space-sm: 8px;
   --g360-space-md: 16px;
   --g360-space-lg: 24px;
   --g360-space-xl: 32px;
-  --g360-chart-1: #06b6d4;
-  --g360-chart-1: light-dark(#0891b2, #06b6d4);
-  --g360-chart-2: #8b5cf6;
-  --g360-chart-2: light-dark(#7c3aed, #8b5cf6);
-  --g360-chart-3: #0ea5e9;
-  --g360-chart-3: light-dark(#0284c7, #0ea5e9);
-  --g360-chart-4: #6366f1;
-  --g360-chart-4: light-dark(#4f46e5, #6366f1);
-  --g360-chart-5: #ec4899;
-  --g360-chart-5: light-dark(#db2777, #ec4899);
-  --g360-chart-6: #f59e0b;
-  --g360-chart-6: light-dark(#b45309, #f59e0b);
-  --g360-chart-7: #ef4444;
-  --g360-chart-7: light-dark(#dc2626, #ef4444);
-  --g360-chart-8: #f97316;
-  --g360-chart-8: light-dark(#ea580c, #f97316);
+
+  --g360-font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --g360-font-h1: 1.5rem;
+  --g360-font-h2: 0.95rem;
+  --g360-font-body: 0.875rem;
+  --g360-font-sm: 0.75rem;
 }
 
-html[data-theme="light"] { color-scheme: light; }
-html[data-theme="dark"] { color-scheme: dark; }
+/* === Dark theme === */
+html.dark {
+  --g360-bg: #0b1220;
+  --g360-surface: #151e2e;
+  --g360-surface-alt: #1c2941;
+  --g360-surface-zebra: #18202f;
+  --g360-border: #1e293b;
+  --g360-border-strong: #475569;
+  --g360-text: #f0f4f8;
+  --g360-muted: #94a3b8;
+  --g360-accent: #00d084;
+  --g360-accent-hover: #34d399;
+  --g360-on-accent: #06281c;
+  --g360-accent-soft: rgba(0, 208, 132, 0.14);
+  --g360-error: #ef4444;
+  --g360-warning: #f59e0b;
+  --g360-success: #22c55e;
+  --g360-info: #3b82f6;
+
+  --g360-status-holiday: var(--g360-error);
+  --g360-status-saturday: var(--g360-warning);
+  --g360-status-working: var(--g360-success);
+  --g360-status-on: #0b1220;
+  --g360-status-holiday-ink: #f87171;
+  --g360-status-saturday-ink: #fbbf24;
+  --g360-status-working-ink: #4ade80;
+  --g360-status-holiday-bg: color-mix(in srgb, var(--g360-status-holiday) 12%, var(--g360-surface) 88%);
+  --g360-status-saturday-bg: color-mix(in srgb, var(--g360-status-saturday) 12%, var(--g360-surface) 88%);
+  --g360-status-working-bg: color-mix(in srgb, var(--g360-status-working) 12%, var(--g360-surface) 88%);
+
+  --g360-scrim: rgba(0, 0, 0, 0.75);
+
+  --g360-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.50);
+  --g360-shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.55);
+  --g360-shadow-md: 0 4px 12px -2px rgba(0, 0, 0, 0.60), 0 2px 4px -2px rgba(0, 0, 0, 0.50);
+  --g360-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.60), 0 4px 6px -2px rgba(0, 0, 0, 0.50);
+  --g360-shadow-accent: 0 4px 12px rgba(0, 208, 132, 0.28);
+  --g360-ring-accent: 0 0 0 2px rgba(0, 208, 132, 0.30), 0 0 0 4px rgba(0, 208, 132, 0.18);
+  --g360-press: inset 0 2px 4px rgba(0, 0, 0, 0.55);
+
+  --g360-radius: 16px;
+  --g360-radius-md: 12px;
+  --g360-radius-sm: 8px;
+  --g360-radius-pill: 999px;
+
+  --g360-space-xs: 4px;
+  --g360-space-sm: 8px;
+  --g360-space-md: 16px;
+  --g360-space-lg: 24px;
+  --g360-space-xl: 32px;
+
+  --g360-font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --g360-font-h1: 1.5rem;
+  --g360-font-h2: 0.95rem;
+  --g360-font-body: 0.875rem;
+  --g360-font-sm: 0.75rem;
+}
