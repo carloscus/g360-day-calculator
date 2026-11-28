@@ -12,12 +12,11 @@ Un solo comando deja el repo listo y verifica que todo esté en verde:
 
 ```bash
 npm ci
-npm run build && npm run check
+npm run verify
 ```
 
-- Stack: node (npm)
-- Tests: sin script de test
-- ⚠️ Sin suite de tests: agregá un script `test` con tests de comportamiento.
+- Stack: Vite 8 + Svelte 5 + TypeScript
+- Tests: Vitest (suite de comportamiento, 96 tests en verde)
 
 ## Instalación
 
