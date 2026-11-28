@@ -35,37 +35,25 @@ const G360_SIGNATURE_STYLES = `
   height: 4px;
   border-radius: 50%;
 }
-.dot-top { background: var(--g360-gray); }
-.dot-mid { background: var(--g360-green); }
-.dot-bottom { background: var(--g360-gray); }
+.dot-top { background: var(--g360-muted); }
+.dot-mid { background: var(--g360-accent); }
+.dot-bottom { background: var(--g360-muted); }
 .chevron {
-  color: var(--g360-green);
+  color: var(--g360-accent);
   width: 20px;
   height: 20px;
 }
 .text {
-  color: var(--g360-gray);
+  color: var(--g360-muted);
   letter-spacing: 0.5px;
 }
 .version {
-  color: var(--g360-gray);
+  color: var(--g360-muted);
   opacity: 0.7;
 }
 .separator {
-  color: var(--g360-gray);
+  color: var(--g360-muted);
   opacity: 0.5;
-}
-@media (prefers-color-scheme: dark) {
-  :host {
-    --g360-green: #00d084;
-    --g360-gray: #94a3b8;
-  }
-}
-@media (prefers-color-scheme: light) {
-  :host {
-    --g360-green: #00d084;
-    --g360-gray: #64748b;
-  }
 }
 `;
 
