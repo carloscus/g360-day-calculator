@@ -1,10 +1,11 @@
-const CACHE_NAME = 'g360-calculadora-v1'
+const CACHE_NAME = 'g360-calculadora-v3'
 const ASSETS = [
-  '/',
-  '/index.html',
-  '/g360-manifest.json',
-  '/feriados.json',
-  '/assets/images/favicon.svg'
+  './',
+  './index.html',
+  './g360-manifest.json',
+  './feriados.json',
+  './favicon.svg',
+  './g360-signature.js'
 ]
 
 self.addEventListener('install', (event) => {
@@ -31,23 +32,23 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return
-  
+
   event.respondWith(
     caches.match(event.request).then((response) => {
       if (response) {
         return response
       }
-      
+
       return fetch(event.request).then((response) => {
         if (!response || response.status !== 200 || response.type !== 'basic') {
           return response
         }
-        
+
         const responseToCache = response.clone()
         caches.open(CACHE_NAME).then((cache) => {
           cache.put(event.request, responseToCache)
         })
-        
+
         return response
       })
     })
