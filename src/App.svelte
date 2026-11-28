@@ -7,7 +7,9 @@
   // Tipos de datos
   import type { Feriado, CalculationRow } from './lib/types'
   // Utilidades de cálculo y formato
-  import { formatDate, getSemanaSanta, isHoliday, getFinalDate, dayNames, getDayStatus } from './lib/utils'
+  import { formatDate, isHoliday, getFinalDate, dayNames, getDayStatus } from './lib/utils'
+  import { buildFeriadosWindow } from './lib/feriados-window'
+  import { parseFecha, formatDateDigits, sanitizeDays, parseDaysList } from './lib/fechas'
 
   /**
    * ==========================================
@@ -80,36 +82,7 @@
         const fijos = data.feriados || []
         const now = new Date()
         now.setHours(0, 0, 0, 0)
-        const currentYear = now.getFullYear()
-        
-        const fijosProximos = fijos.map((f: Feriado) => {
-          let fechaOcurrencia = new Date(currentYear, f.mes - 1, f.dia)
-          if (fechaOcurrencia < now) {
-            fechaOcurrencia = new Date(currentYear + 1, f.mes - 1, f.dia)
-          }
-          return { ...f, anio: fechaOcurrencia.getFullYear() }
-        })
-
-        const moviles = [...getSemanaSanta(currentYear), ...getSemanaSanta(currentYear + 1)]
-        
-        const limiteFuturo = new Date(now)
-        limiteFuturo.setFullYear(limiteFuturo.getFullYear() + 1)
-
-        feriados = [...fijosProximos, ...moviles]
-          .filter(f => {
-            const d = new Date(f.anio!, f.mes - 1, f.dia)
-            return d >= now && d <= limiteFuturo
-          })
-          .sort((a, b) => {
-            const dateA = new Date(a.anio!, a.mes - 1, a.dia).getTime()
-            const dateB = new Date(b.anio!, b.mes - 1, b.dia).getTime()
-            return dateA - dateB
-          })
-          .map(f => {
-            const d = new Date(f.anio!, f.mes - 1, f.dia)
-            const diaSemana = dayNames[d.getDay()]
-            return { ...f, nombre: `${f.nombre} (${diaSemana})` }
-          })
+        feriados = buildFeriadosWindow(fijos, now)
       } catch (err) {
         if (attempt < MAX_RETRIES) {
           await new Promise(r => setTimeout(r, 1000 * (attempt + 1)))
@@ -256,16 +229,8 @@
    * @param row - Objeto de la fila
    */
   function validateDaysInput(input: HTMLInputElement, row: CalculationRow) {
-    // Reemplazar cualquier caracter que no sea número o coma
-    let value = input.value.replace(/[^0-9,]/g, '')
-    // No permitir comas al inicio
-    if (value.startsWith(',')) value = value.slice(1) // Elimina la coma inicial
-    
-    // No permitir comas consecutivas
-    value = value.replace(/,+/g, ',') // Reemplaza múltiples comas por una sola
-
-    row.dias = value // Actualiza la propiedad 'dias' de la fila
-    calculateForRow(row, 'dias') // Recalcula la fila (debounced)
+    row.dias = sanitizeDays(input.value)
+    calculateForRow(row, 'dias')
   }
 
   /**
@@ -296,72 +261,7 @@
    * @param row - Objeto de la fila para actualizar el estado
    */
   function formatDateInput(input: HTMLInputElement, row: CalculationRow) {
-    let digits = input.value.replace(/\D/g, '')
-
-    // Validar día (01-31)
-    if (digits.length >= 2) {
-      let d = parseInt(digits.slice(0, 2))
-      if (d > 31) digits = '31' + digits.slice(2)
-      if (d === 0 && digits.length >= 2) digits = '01' + digits.slice(2)
-    }
-
-    // Validar mes (01-12)
-    if (digits.length >= 4) {
-      let m = parseInt(digits.slice(2, 4))
-      if (m > 12) digits = digits.slice(0, 2) + '12' + digits.slice(4)
-      if (m === 0) digits = digits.slice(0, 2) + '01' + digits.slice(4)
-    }
-
-    // Validar coherencia día/mes (ej: 31/02 -> 28/02)
-    if (digits.length >= 4) {
-      const d = parseInt(digits.slice(0, 2))
-      const m = parseInt(digits.slice(2, 4))
-      const maxDay = new Date(2024, m, 0).getDate()
-      if (d > maxDay) digits = String(maxDay).padStart(2, '0') + digits.slice(2)
-    }
-
-    // Reconstruir el formato dd/mm/yyyy basado en los dígitos procesados
-    let formatted = ''
-    if (digits.length >= 2) formatted = digits.slice(0, 2)
-    if (digits.length >= 4) formatted += '/' + digits.slice(2, 4)
-    if (digits.length >= 6) formatted += '/' + digits.slice(4, 8)
-    
-    row.fecha = formatted // Actualiza la propiedad 'fecha' de la fila
-  }
-
-  /**
-   * Convierte una cadena de fecha a objeto Date.
-   * Admite formatos: dd/mm/yyyy y yyyy/mm/dd (ISO)
-   * @param fecha - Cadena de fecha con formato dd/mm/yyyy o yyyy/mm/dd
-   * @returns Objeto Date o null si es inválida
-   */
-  function parseFecha(fecha: string): Date | null {
-    const partes = fecha.split('/')
-
-    // Detectar formato ISO (yyyy/mm/dd)
-    if (partes[0].length === 4 && partes.length === 3) {
-      const year = parseInt(partes[0])
-      const month = parseInt(partes[1]) - 1
-      const day = parseInt(partes[2])
-      const date = new Date(year, month, day)
-      // Validar que la fecha no rebote (ej: 31/02 -> 03/03)
-      if (date.getFullYear() !== year || date.getMonth() !== month || date.getDate() !== day) return null
-      return date
-    }
-
-    // Formato tradicional dd/mm/yyyy (requiere 3 partes)
-    if (partes.length === 3) {
-      const day = parseInt(partes[0])
-      const month = parseInt(partes[1]) - 1
-      const year = parseInt(partes[2])
-      if (isNaN(day) || isNaN(month) || isNaN(year)) return null
-      const date = new Date(year, month, day)
-      // Validar que la fecha no rebote (ej: 31/02 -> 03/03)
-      if (date.getFullYear() !== year || date.getMonth() !== month || date.getDate() !== day) return null
-      return date
-    }
-
-    return null
+    row.fecha = formatDateDigits(input.value)
   }
 
   function getDayName(date: Date): string {
@@ -444,10 +344,7 @@
    * Helper: Calcula fecha resultante desde un número de días
    */
   function calculateFromDays(row: CalculationRow) {
-    const diasArray = String(row.dias)
-      .split(',')
-      .map(d => parseInt(d.trim()))
-      .filter(d => !isNaN(d))
+    const diasArray = parseDaysList(row.dias)
 
     if (diasArray.length === 0) {
       row.resultado = ''

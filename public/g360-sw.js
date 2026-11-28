@@ -1,4 +1,4 @@
-const CACHE_NAME = 'g360-calculadora-v1'
+const CACHE_NAME = 'g360-calculadora-v2'
 const ASSETS = [
   '/',
   '/index.html',
