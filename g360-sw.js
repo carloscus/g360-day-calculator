@@ -1,5 +1,5 @@
 const CACHE_NAME = 'g360-calculadora-v3'
-const ASSETS = [
+const STATIC_ASSETS = [
   './',
   './index.html',
   './g360-manifest.json',
@@ -8,23 +8,37 @@ const ASSETS = [
   './g360-signature.js'
 ]
 
+// g360-precache:build — en dev queda vacío; el build inyecta la lista real de assets hasheados
+const BUILD_ASSETS = ["./","./favicon.svg","./feriados.json","./g360-assets/index-D6RJF28z.css","./g360-assets/index-pOdLRn8J.js","./g360-manifest.json","./g360-signature.js","./index.html"] // g360-precache:build
+const BUILD_ASSETS = ["./","./favicon.svg","./feriados.json","./g360-assets/index-D6RJF28z.css","./g360-assets/index-pOdLRn8J.js","./g360-manifest.json","./g360-signature.js","./index.html"] // g360-precache:build
+
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
-      return cache.addAll(ASSETS)
+      return cache.addAll(
+        ASSETS.map((url) => new Request(url, { cache: 'reload' }))
+      )
     })
   )
-  self.skipWaiting()
+  event.waitUntil(self.skipWaiting())
 })
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then((cacheNames) => {
-      return Promise.all(
+    caches.keys().then(async (cacheNames) => {
+      await Promise.all(
         cacheNames
           .filter((name) => name !== CACHE_NAME)
           .map((name) => caches.delete(name))
       )
+      // Purga dentro de CACHE_NAME: borra lo que ya no está en ASSETS.
+      // './' y './index.html' son keys distintas (no se canonicaliza la barra final).
+      const base = self.location.href
+      const want = new Set(ASSETS.map((a) => new URL(a, base).href))
+      const cache = await caches.open(CACHE_NAME)
+      for (const k of await cache.keys()) {
+        if (!want.has(k.url)) await cache.delete(k)
+      }
     })
   )
   self.clients.claim()
