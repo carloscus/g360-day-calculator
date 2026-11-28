@@ -42,7 +42,7 @@ flowchart TD
 Aplicacion web PWA para calcular dias habiles considerando feriados peruanos fijos y moviles (Semana Santa). Permite calculo bidireccional: ingresa una fecha y obtiene los dias de diferencia, o ingresa dias y obtiene la fecha resultante.
 
 **Tipo**: Web App (PWA)
-**Framework**: Svelte 5 + Vite 6
+**Framework**: Svelte 5 + Vite 8
 **Compatibilidad**: Todos los navegadores modernos
 
 ---
@@ -50,9 +50,10 @@ Aplicacion web PWA para calcular dias habiles considerando feriados peruanos fij
 ## Caracteristicas
 
 - **Calculo bidireccional**: ingresa una fecha y obtiene los dias de diferencia, o ingresa dias y obtiene la fecha resultante
-- **Feriados peruanos**: carga automatica con feriados fijos y Semana Santa (algoritmo Gauss)
+- **Feriados peruanos**: carga automática con feriados fijos y Semana Santa (algoritmo de Meeus/Jones–Butcher, cómputus gregorrano válido para 1583–4099)
 - **Acciones rapidas**: botones predefinidos para 45, 60, 75, 90, 108 y 120 dias, plus grupos (45/60, 45/60/75, etc.)
-- **+2 dias despacho**: suma 2 dias habiles adicionales al resultado (toggle)
+- **+2 dias despacho**: suma 2 dias calendario adicionales al resultado (toggle). El valor mostrado como `(+N proceso)` es `extraDiff`: días calendario entre `base + días` y la fecha final, **incluyendo** los +2 de gracia
+- **Contrato de días**: se ingresa un único número. La UI muestra grupos (ej. 45/60/75) pero el cálculo solo usa el primer número de cada grupo — limitación conocida, no se arregla en esta versión
 - **Exportacion XLSX**: descarga el reporte con 5 columnas y estilo zebra via ExcelJS
 - **Copia al portapapeles**: copia rapida de todos los resultados
 - **Modo oscuro**: toggle con persistencia en localStorage y deteccion de preferencia del sistema
@@ -69,7 +70,7 @@ Aplicacion web PWA para calcular dias habiles considerando feriados peruanos fij
 
 | Capa | Tecnologia |
 |---|---|
-| Framework | Svelte 5 + Vite 6 |
+| Framework | Svelte 5 + Vite 8 |
 | Language | TypeScript |
 | Excel | ExcelJS |
 | Icons | Bootstrap Icons (CDN) |
@@ -103,13 +104,29 @@ g360-day-calculator/
 
 ---
 
+## Prerrequisito
+
+- **Node ≥ 22.12** (el repositorio declara `engines` con ese piso; Node 23 y 25 quedan fuera por `vitest@5`).
+
 ## Instalacion
 
 ```bash
 git clone https://github.com/carloscus/g360-day-calculator.git
 cd g360-day-calculator
-npm install
+npm ci
 ```
+
+## Verificacion
+
+Un solo comando deja el repo listo y verifica que todo esté en verde:
+
+```bash
+npm ci              # red, una vez (instala dependencias del lockfile)
+npm run verify      # sin red: build + check + test
+```
+
+`npm run verify` ejecuta `vite build` + `svelte-check` + `vitest run`. No requiere red ni intervención humana una vez instaladas las dependencias.
+
 
 ---
 
@@ -121,6 +138,12 @@ npm run dev
 
 # Verificar tipos
 npm run check
+
+# Correr tests (vitest, sin watch)
+npm test
+
+# Verificacion completa: build + check + test
+npm run verify
 
 # Build de produccion
 npm run build
@@ -138,6 +161,8 @@ npm run deploy    # publica en GitHub Pages via gh-pages
 ```
 
 El proyecto se despliega automaticamente en la rama `gh-pages` del repositorio.
+
+Service Worker: el SW (`public/g360-sw.js`) usa `skipWaiting()` en `install` y `clients.claim()` en `activate`, por lo que la nueva versión entra en vigor sin recarga manual. El `CACHE_NAME` se bumpó de `g360-calculadora-v1` a `g360-calculadora-v2` para invalidar la caché previa al desplegar.
 
 ---
 
