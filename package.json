@@ -12,7 +12,8 @@
     "preview": "vite preview",
     "check": "svelte-check --tsconfig ./tsconfig.app.json",
     "test": "vitest run",
-    "verify": "npm run build && npm run check && npm test",
+    "verify": "npm run build && npm run check && npm test && npm run check:ui",
+    "check:ui": "node scripts/check-ui.mjs",
     "audit:deps": "npm audit --audit-level=high",
     "deploy": "gh-pages -d dist"
   },

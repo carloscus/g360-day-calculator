@@ -57,7 +57,7 @@ Aplicacion web PWA para calcular dias habiles considerando feriados peruanos fij
 - **Exportacion XLSX**: descarga el reporte con 5 columnas y estilo zebra via ExcelJS
 - **Copia al portapapeles**: copia rapida de todos los resultados
 - **Modo oscuro**: toggle con persistencia en localStorage y deteccion de preferencia del sistema
-- **PWA**: instalable como aplicacion con service worker
+- **PWA**: instalable como aplicacion con service worker (`g360-calculadora-v3`, manifest light-first)
 - **Atajos de teclado**:
   - `Ctrl+N` nueva fila
   - `Ctrl+E` exportar XLSX
@@ -73,10 +73,11 @@ Aplicacion web PWA para calcular dias habiles considerando feriados peruanos fij
 | Framework | Svelte 5 + Vite 8 |
 | Language | TypeScript |
 | Excel | ExcelJS |
-| Icons | Bootstrap Icons (CDN) |
-| Fonts | Inter + Roboto Mono (Google Fonts) |
-| PWA | Custom service worker + manifest |
+| Icons | SVG inline (sin CDN) |
+| Fonts | system-ui (Google Fonts eliminado) |
+| PWA | Custom service worker + manifest (light-first) |
 | Deploy | gh-pages |
+| UI gates | scripts/check-ui.mjs (9 gates) |
 
 ---
 
@@ -91,14 +92,15 @@ g360-day-calculator/
 │   └── lib/
 │       ├── utils.ts        # Funciones de calculo y formato de fechas
 │       ├── types.ts        # Interfaces Feriado, CalculationRow
-│       ├── LogoG360.svelte # Logo SVG con variantes light/dark
+│       ├── LogoG360.svelte # Logo SVG inline
 │       └── HolidaysModal.svelte  # Modal de lista de feriados
 ├── public/
 │   ├── feriados.json       # Feriados peruanos fijos
-│   ├── g360-theme.css      # Design system G360 (tokens, colores, componentes)
 │   ├── g360-signature.js   # Web Component footer G360
-│   ├── g360-sw.js          # Service Worker PWA
-│   └── g360-manifest.json  # PWA manifest
+│   ├── g360-sw.js          # Service Worker PWA (g360-calculadora-v3)
+│   └── g360-manifest.json  # PWA manifest (light-first)
+├── scripts/
+│   └── check-ui.mjs        # 9 gates de UI (tokens, SW, manifest, firma, etc.)
 └── package.json
 ```
 
@@ -122,11 +124,14 @@ Un solo comando deja el repo listo y verifica que todo esté en verde:
 
 ```bash
 npm ci              # red, una vez (instala dependencias del lockfile)
-npm run verify      # sin red: build + check + test
+npm run verify      # sin red: build + check + test + check:ui
 ```
 
-`npm run verify` ejecuta `vite build` + `svelte-check` + `vitest run`. No requiere red ni intervención humana una vez instaladas las dependencias.
+`npm run verify` ejecuta `vite build` + `svelte-check` + `vitest run` + `check:ui` (9 gates de UI: tokens eliminados, chips de leyenda, SW `g360-calculadora-v3`, manifest light-first, `g360-theme.css` eliminado, firma G360 fuera del gate de contraste, script anti-FOUC, iconos SVG inline, tipografía system-ui). No requiere red ni intervención humana una vez instaladas las dependencias.
 
+**Límite offline frío:** la app no funciona en una primera carga 100% offline sin haber cargado antes el JS hasheado (no está en el cache del SW). Es un comportamiento esperado del service worker; no es un defecto.
+
+**Firma G360:** el web component `:host{opacity:.4}` de `g360-signature.js` queda fuera del gate de contraste de `check:ui`.
 
 ---
 
@@ -139,10 +144,13 @@ npm run dev
 # Verificar tipos
 npm run check
 
+# UI gates (9 checks)
+npm run check:ui
+
 # Correr tests (vitest, sin watch)
 npm test
 
-# Verificacion completa: build + check + test
+# Verificacion completa: build + check + test + check:ui
 npm run verify
 
 # Build de produccion
@@ -162,7 +170,7 @@ npm run deploy    # publica en GitHub Pages via gh-pages
 
 El proyecto se despliega automaticamente en la rama `gh-pages` del repositorio.
 
-Service Worker: el SW (`public/g360-sw.js`) usa `skipWaiting()` en `install` y `clients.claim()` en `activate`, por lo que la nueva versión entra en vigor sin recarga manual. El `CACHE_NAME` se bumpó de `g360-calculadora-v1` a `g360-calculadora-v2` para invalidar la caché previa al desplegar.
+Service Worker: el SW (`public/g360-sw.js`) usa `skipWaiting()` en `install` y `clients.claim()` en `activate`, por lo que la nueva versión entra en vigor sin recarga manual. El `CACHE_NAME` es `g360-calculadora-v3` para invalidar la caché previa al desplegar.
 
 ---
 
@@ -190,7 +198,7 @@ Este proyecto forma parte de la familia de microherramientas **G360** para apoyo
 
 - **[g360-cli](https://github.com/carloscus/g360-cli)**: CLI para bootstrap de proyectos G360
 - **[g360-signature](https://github.com/carloscus/g360-signature)**: Web component de branding G360
-- **[g360-order-xlsx](https://github.com/carloscus/g360-order-xlsx)**: Generador de cotizaciones Excel
+- **[g360-order-xlsx](https://github.com/carloscus/g360-day-calculator)**: Generador de cotizaciones Excel
 - **[g360-signature-creator](https://github.com/carloscus/g360-signature-creator)**: Generador de firmas corporativas
 
 ---
