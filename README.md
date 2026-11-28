@@ -77,7 +77,7 @@ Aplicacion web PWA para calcular dias habiles considerando feriados peruanos fij
 | Fonts | system-ui (Google Fonts eliminado) |
 | PWA | Custom service worker + manifest (light-first) |
 | Deploy | gh-pages |
-| UI gates | scripts/check-ui.mjs (9 gates) |
+| UI gates | scripts/check-ui.mjs (10 gates) |
 
 ---
 
@@ -100,7 +100,8 @@ g360-day-calculator/
 │   ├── g360-sw.js          # Service Worker PWA (g360-calculadora-v3)
 │   └── g360-manifest.json  # PWA manifest (light-first)
 ├── scripts/
-│   └── check-ui.mjs        # 9 gates de UI (tokens, SW, manifest, firma, etc.)
+│   ├── check-ui.mjs        # 10 gates de UI (tokens, SW, precache, firma, etc.)
+│   └── generate-precache.mjs # Genera la lista de precache del SW (g360-precache.json)
 └── package.json
 ```
 
@@ -127,9 +128,9 @@ npm ci              # red, una vez (instala dependencias del lockfile)
 npm run verify      # sin red: build + check + test + check:ui
 ```
 
-`npm run verify` ejecuta `vite build` + `svelte-check` + `vitest run` + `check:ui` (9 gates de UI: tokens eliminados, chips de leyenda, SW `g360-calculadora-v3`, manifest light-first, `g360-theme.css` eliminado, firma G360 fuera del gate de contraste, script anti-FOUC, iconos SVG inline, tipografía system-ui). No requiere red ni intervención humana una vez instaladas las dependencias.
+`npm run verify` ejecuta `vite build` + `svelte-check` + `vitest run` + `check:ui` (10 gates de UI: tokens eliminados, chips de leyenda, SW `g360-calculadora-v3`, manifest light-first, `g360-theme.css` eliminado, firma G360 fuera del gate de contraste, script anti-FOUC, iconos SVG inline, tipografía system-ui, consistencia del precache entre SW/JSON/dist/index.html). No requiere red ni intervención humana una vez instaladas las dependencias.
 
-**Límite offline frío:** la app no funciona en una primera carga 100% offline sin haber cargado antes el JS hasheado (no está en el cache del SW). Es un comportamiento esperado del service worker; no es un defecto.
+**Offline frío:** tras la primera visita online, el SW precachea la entry (./, ./index.html, ./feriados.json) y los assets hasheados de dist/g360-assets/, por lo que cargas posteriores funcionan sin red.
 
 **Firma G360:** el web component `:host{opacity:.4}` de `g360-signature.js` queda fuera del gate de contraste de `check:ui`.
 
@@ -144,7 +145,7 @@ npm run dev
 # Verificar tipos
 npm run check
 
-# UI gates (9 checks)
+# UI gates (10 checks)
 npm run check:ui
 
 # Correr tests (vitest, sin watch)
@@ -153,7 +154,7 @@ npm test
 # Verificacion completa: build + check + test + check:ui
 npm run verify
 
-# Build de produccion
+# Build de produccion (regenera dist/g360-sw.js y dist/g360-precache.json)
 npm run build
 
 # Previsualizar build
@@ -165,12 +166,19 @@ npm run preview
 ## Despliegue
 
 ```bash
-npm run deploy    # publica en GitHub Pages via gh-pages
+npm run build    # genera dist/ + dist/g360-sw.js (con precache) + dist/g360-precache.json
+npm run deploy   # publica dist/ en GitHub Pages via gh-pages
 ```
+
+**No servir `public/` directamente:** `public/g360-sw.js` tiene el marcador `BUILD_ASSETS` sin sustituir, por eso solo es servible tras `npm run build` (que inyecta la lista real de assets hasheados).
+
+**Despliegue:** `dist/g360-sw.js` se regenera en cada build → `npm run deploy` **siempre después de `npm run build`**, nunca `vite build` directo.
+
+**Rollback:** `Remove-Item -Recurse -Force dist` **antes** de rebuild (`gh-pages -d dist` publica lo que haya en `dist/`).
 
 El proyecto se despliega automaticamente en la rama `gh-pages` del repositorio.
 
-Service Worker: el SW (`public/g360-sw.js`) usa `skipWaiting()` en `install` y `clients.claim()` en `activate`, por lo que la nueva versión entra en vigor sin recarga manual. El `CACHE_NAME` es `g360-calculadora-v3` para invalidar la caché previa al desplegar.
+Service Worker: el SW usa `skipWaiting()` dentro de `event.waitUntil` en `install` y `clients.claim()` en `activate`, por lo que la nueva versión entra en vigor sin recarga manual. El `CACHE_NAME` sigue `g360-calculadora-v3`; el archivo cambia de bytes por build y el navegador detecta el SW nuevo.
 
 ---
 

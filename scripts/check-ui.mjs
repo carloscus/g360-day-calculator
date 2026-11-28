@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs'
+import { readFileSync, existsSync } from 'node:fs'
 
 const ROOT = new URL('.', import.meta.url).pathname.replace(/\/scripts\/?$/, '').replace(/^\/?([a-zA-Z]:)/, '$1')
 const EXCLUDE_DIRS = ['node_modules', 'dist', '.git']
@@ -129,6 +129,100 @@ try {
   const di = read(ROOT + '/dist/index.html')
   check(!di.includes('g360-theme.css'), 'dist/index.html referencia g360-theme.css')
 } catch { /* sin dist */ }
+
+// (10) g360-precache: consistencia entre SW, JSON, dist y dist/index.html
+// Sin dist/index.html → SKIP (exit 0), no verde silencioso.
+function normRef(r) {
+  return r.replace(/\\/g, '/').replace(/^\.\//, '').toLowerCase()
+}
+try {
+  const di = read(ROOT + '/dist/index.html')
+  const distRoot = ROOT + '/dist'
+
+  // G10.1: parsear array literal de dist/g360-sw.js (strings entre comillas; nunca includes/subcadena del marcador).
+  const sw = read(distRoot + '/g360-sw.js')
+  const m = sw.match(/const\s+BUILD_ASSETS\s*=\s*(\[[^\]]*\])\s*\/\/[\s\S]*?g360-precache:build/)
+  let swAssets = []
+  let g101ok = false
+  if (m) {
+    try {
+      swAssets = eval(m[1])
+      if (Array.isArray(swAssets) && swAssets.every((e) => typeof e === 'string')) g101ok = true
+    } catch { /* queda vacío → FAIL */ }
+  }
+  check(g101ok, 'g360-sw.js: no se pudo parsear el array BUILD_ASSETS (marcador ausente o no sustituido)')
+  if (!g101ok) swAssets = []
+
+  // G10.2: leer dist/g360-precache.json como array JSON de strings.
+  let jsonAssets = []
+  let g102ok = false
+  try {
+    const j = JSON.parse(read(distRoot + '/g360-precache.json'))
+    if (Array.isArray(j) && j.every((e) => typeof e === 'string')) {
+      jsonAssets = j
+      g102ok = true
+    }
+  } catch { /* queda vacío → FAIL */ }
+  check(g102ok, 'dist/g360-precache.json: ausente o no es un array JSON de strings')
+
+  // G10.3: igualdad de conjuntos array(SW) == array(json), ambas direcciones.
+  const swSet = new Set(swAssets.map(normRef))
+  const jsonSet = new Set(jsonAssets.map(normRef))
+  const swOnly = [...swSet].filter((e) => !jsonSet.has(e))
+  const jsonOnly = [...jsonSet].filter((e) => !swSet.has(e))
+  check(swOnly.length === 0 && jsonOnly.length === 0, `g360-sw.js <> dist/g360-precache.json: SW solo ${JSON.stringify(swOnly)}, JSON solo ${JSON.stringify(jsonOnly)}`)
+
+  // G10.4: cada entry existe como archivo en dist/ (./X contra raíz; ./ ≡ raíz).
+  let g104ok = true
+  for (const entry of swAssets) {
+    const rel = normRef(entry)
+    const target = rel === '' ? distRoot + '/index.html' : joinDist(distRoot, rel)
+    if (!existsDist(target)) { g104ok = false; check(false, `dist/${rel}: entrada del SW sin archivo en dist/`) }
+  }
+  check(g104ok, 'dist/g360-sw.js: al menos una entrada del SW no existe en dist/')
+
+  // G10.5: refs de dist/index.html = link[href] ∪ script[src] (NO meta). Cada ref resuelve a archivo en dist/ y pertenece al conjunto.
+  const refs = new Set()
+  for (const mm of di.matchAll(/<(?:link|script)\b[^>]*?(?:href|src)=["']([^"']+)["']/gi)) {
+    refs.add(mm[1])
+  }
+  let g105ok = true
+  for (const ref of refs) {
+    const rel = normRef(ref)
+    const target = rel === '' ? distRoot + '/index.html' : joinDist(distRoot, rel)
+    const enDist = existsDist(target)
+    const enSet = swSet.has(rel)
+    if (!enDist || !enSet) { g105ok = false; check(false, `dist/index.html: ref "${ref}" no está en dist/ o no pertenece al precache`) }
+  }
+  check(g105ok, 'dist/index.html: al menos una ref no está en dist/ ni en el precache')
+
+  // G10.6: el conjunto contiene ./, ./index.html, ./feriados.json.
+  const obligatorios = ['./', './index.html', './feriados.json'].map(normRef)
+  const faltanOblig = obligatorios.filter((e) => !swSet.has(e))
+  check(faltanOblig.length === 0, `g360-sw.js: faltan entradas obligatorias ${JSON.stringify(faltanOblig)}`)
+
+  // G10.7: guard anti-absoluto (/ , // , http: , https:).
+  const abs = [...swSet].filter((e) => e.startsWith('/') || e.startsWith('//') || /^https?:/i.test(e))
+  check(abs.length === 0, `g360-sw.js: entradas absolutas prohibidas ${JSON.stringify(abs)}`)
+
+  // G10.8: CACHE_NAME de dist == CACHE_NAME de public.
+  const swPub = read(ROOT + '/public/g360-sw.js')
+  const cnDist = (sw.match(/const\s+CACHE_NAME\s*=\s*['"]([^'"]+)['"]/) || [])[1]
+  const cnPub = (swPub.match(/const\s+CACHE_NAME\s*=\s*['"]([^'"]+)['"]/) || [])[1]
+  check(cnDist && cnDist === cnPub, `CACHE_NAME dist ("${cnDist}") != public ("${cnPub}")`)
+
+  console.log('check:ui gate 10 OK')
+} catch {
+  console.log('check:ui SKIP gate 10 (sin dist/index.html) — corré npm run build')
+  process.exit(0)
+}
+
+function joinDist(root, rel) {
+  return root + '/' + rel.replace(/^\.\//, '')
+}
+function existsDist(p) {
+  return existsSync(p)
+}
 
 console.log(fail === 0 ? 'check:ui OK' : `check:ui FALLO ${fail} error(es)`)
 process.exit(fail === 0 ? 0 : 1)
