@@ -130,7 +130,10 @@ npm run verify      # sin red: build + check + test + check:ui
 
 `npm run verify` ejecuta `vite build` + `svelte-check` + `vitest run` + `check:ui` (10 gates de UI: tokens eliminados, chips de leyenda, SW `g360-calculadora-v3`, manifest light-first, `g360-theme.css` eliminado, firma G360 fuera del gate de contraste, script anti-FOUC, iconos SVG inline, tipografía system-ui, consistencia del precache entre SW/JSON/dist/index.html). No requiere red ni intervención humana una vez instaladas las dependencias.
 
-**Offline frío:** tras la primera visita online, el SW precachea la entry (./, ./index.html, ./feriados.json) y los assets hasheados de dist/g360-assets/, por lo que cargas posteriores funcionan sin red.
+**Offline frío:** tras la primera visita online, el SW precachea la entry (./, ./index.html, ./feriados.json) y los assets hasheados de dist/g360-assets/.
+
+- **Navegación (HTML):** network-first con fallback a cache. Con red se sirve el HTML fresco; sin red se sirve el `index.html` precacheado, nunca queda en blanco.
+- **Subrecursos (JS/CSS/imágenes con hash):** cache-first, eficientes offline.
 
 **Firma G360:** el web component `:host{opacity:.4}` de `g360-signature.js` queda fuera del gate de contraste de `check:ui`.
 

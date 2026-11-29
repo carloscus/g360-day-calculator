@@ -188,6 +188,11 @@ check(sw.includes('g360-calculadora-v3'), 'SW sin CACHE_NAME g360-calculadora-v3
 check(sw.includes('g360-signature.js'), 'SW sin g360-signature.js')
 check(!sw.includes('/assets/images/favicon.svg'), 'SW con ruta inexistente /assets/images/favicon.svg')
 
+// (8.x) guard de esquema http/https y navegación network-first con fallback a cache
+check(/new\s+URL\s*\(\s*event\.request\.url\s*\)\.protocol/.test(sw), 'SW sin guard de esquema (protocol http/https)')
+check(/event\.request\.mode\s*===\s*['"]navigate['"]/.test(sw), 'SW sin manejo de navegación (mode === "navigate")')
+check(/caches\.match\s*\(\s*['"]\.\/index\.html['"]\s*\)/.test(sw), 'SW sin fallback a cache en navegación (caches.match("./index.html"))')
+
 // (9) dist
 try {
   const di = read(ROOT + '/dist/index.html')

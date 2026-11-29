@@ -12,6 +12,10 @@ const STATIC_ASSETS = [
 const BUILD_ASSETS = [] // g360-precache:build
 const ASSETS = [...STATIC_ASSETS, ...BUILD_ASSETS]
 
+// Fallback autocontenido cuando la red falla y el caché está borrado.
+// Nunca resuelve undefined: si caches.match devuelve undefined, sirve este DOC.
+const DOC = `<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Sin conexión y sin caché</title></head><body style="font-family:system-ui,sans-serif;padding:1rem"><h1>Sin conexión y sin caché</h1><p>No hay red ni caché de <b>g360-day-calculator</b>. Conectá a internet y recargá la página.</p></body></html>`
+
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
@@ -47,6 +51,22 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return
 
+  // Guard de esquema: solo atiendo http/https (evita chrome-extension://,
+  // file://, etc.). Cualquier otro esquema lo maneja el navegador por defecto.
+  const proto = new URL(event.request.url).protocol
+  if (proto !== 'http:' && proto !== 'https:') return
+
+  // Navegación: network-first con fallback a cache (HTML fresco con red,
+  // index.html cacheado sin red). Los subrecursos hasheados siguen cache-first.
+  if (event.request.mode === 'navigate') {
+    event.respondWith(
+      fetch(event.request).catch(() =>
+        caches.match('./index.html').then((r) => r || new Response(DOC, { headers: { 'Content-Type': 'text/html; charset=utf-8' } }))
+      )
+    )
+    return
+  }
+
   event.respondWith(
     caches.match(event.request).then((response) => {
       if (response) {
@@ -68,3 +88,4 @@ self.addEventListener('fetch', (event) => {
     })
   )
 })
+
