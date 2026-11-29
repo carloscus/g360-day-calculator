@@ -524,9 +524,9 @@
               aria-live="polite"
             >
               {#if darkMode}
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 19v2c0 .55-.45 1-1 1s-1-.45-1-1v-2c0-.55.45-1 1-1s1 .45 1 1zM16.5 10c0 .55-.45 1-1 1h-2c-.55 0-1 .45-1 1s.45 1 1 1h2c.55 0 1-.45 1-1s-.45-1-1-1zM9.35 1.58c-.21-.21-.51-.21-.71 0L6 4.59c-.21.21-.21.51 0 .71l2.64 2.64c.21.21.51.21.71 0s.21-.51 0-.71L9.35 1.58zM17.29 19.71c.21.21.51.21.71 0l2.64-2.64c.21-.21.21-.51 0-.71s-.51-.21-.71 0l-2.64 2.64c-.21.21-.21.51 0 .71zM4.59 17.29c-.21.21-.21.51 0 .71l2.64 2.64c.21.21.51.21.71 0s.21-.51 0-.71l-2.64-2.64c-.21-.21-.51-.21-.71 0zM14.93 2.93c.21-.21.51-.21.71 0l1.42 1.42c.21.21.21.51 0 .71s-.51.21-.71 0l-1.42-1.42c-.21-.21-.21-.51 0-.71zM20.71 7.04c.21-.21.51-.21.71 0l1.42 1.42c.21.21.21.51 0 .71s-.51.21-.71 0l-1.42-1.42c-.21-.21-.21-.51 0-.71zM12.5 16.43c-.21-.21-.51-.21-.71 0l-1.42 1.42c-.21.21-.21.51 0 .71s.51.21.71 0l1.42-1.42c.21-.21.21-.51 0-.71zM3.43 7.5c-.21-.21-.51-.21-.71 0L1.29 8.92c-.21.21-.21.51 0 .71s.51.21.71 0l1.42-1.42c.21-.21.21-.51 0-.71zM15.07 3.93c-.21-.21-.51-.21-.71 0l-1.42 1.42c-.21.21-.21.51 0 .71s.51.21.71 0l1.42-1.42c.2-.21.2-.51 0-.71z"/></svg>
+                <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6m0 1a4 4 0 1 0 0-8 4 4 0 0 0 0 8M8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0m0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13m8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5M3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8m10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0m-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0m9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707M4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708"/></svg>
               {:else}
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-2.86 0-5.22-2.36-5.59-5.24-.19-1.49-1.52-2.65-3.01-2.65-.96 0-1.83.38-2.47 1.01-.69-.72-1.73-1.18-2.89-1.18C2.01 9.63 0 11.64 0 13.82c0 1.61.99 3.02 2.47 3.73-1.32.4-2.25 1.57-2.25 2.99 0 1.61 1.31 2.92 2.92 2.92 1.42 0 2.69-1.13 2.92-2.54.45.79 1.32 1.34 2.31 1.34C8.69 19.56 11 17.22 11 14.25c0-1.29-.48-2.49-1.28-3.37 1.19-.38 2.04-1.39 2.28-2.65z"/></svg>
+                <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 .278a.77.77 0 0 1 .08.858 7.2 7.2 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277q.792-.001 1.533-.16a.79.79 0 0 1 .81.316.73.73 0 0 1-.031.893A8.35 8.35 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.75.75 0 0 1 6 .278M4.858 1.311A7.27 7.27 0 0 0 1.025 7.71c0 4.02 3.279 7.276 7.319 7.276a7.32 7.32 0 0 0 5.205-2.162q-.506.063-1.029.063c-4.61 0-8.343-3.714-8.343-8.29 0-1.167.242-2.278.681-3.286"/><path d="M10.794 3.148a.217.217 0 0 1 .412 0l.387 1.162c.173.518.579.924 1.097 1.097l1.162 .387a.217.217 0 0 1 0 .412l-1.162 .387a1.73 1.73 0 0 0-1.097 1.097l-.387 1.162a.217.217 0 0 1-.412 0l-.387-1.162A1.73 1.73 0 0 0 9.31 6.593l-1.162-.387a.217.217 0 0 1 0-.412l1.162-.387a1.73 1.73 0 0 0 1.097-1.097zM13.863.099a.145.145 0 0 1 .274 0l.258 .774c.115 .346.386 .617 .732 .732l.774 .258a.145.145 0 0 1 0 .274l-.774 .258a1.16 1.16 0 0 0-.732 .732l-.258 .774a.145.145 0 0 1-.274 0l-.258-.774a1.16 1.16 0 0 0-.732-.732l-.774-.258a.145.145 0 0 1 0-.274l.774-.258c.346-.115 .617-.386 .732-.732z"/></svg>
               {/if}
             </button>
           </div>
@@ -544,7 +544,7 @@
         <div class="card-header d-flex align-items-center justify-content-between">
           <h2>Acciones Rápidas</h2>
           <button class="btn-collapse" onclick={() => quickActionsCollapsed = !quickActionsCollapsed} aria-label={quickActionsCollapsed ? 'Expandir acciones rápidas' : 'Colapsar acciones rápidas'} aria-expanded={!quickActionsCollapsed}>
-            {#if quickActionsCollapsed}<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.01 11H4c-.55 0-1 .45-1 1s.45 1 1 1h12.01c.55 0 1-.45 1-1s-.45-1-1-1z"/></svg>{:else}<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.5 4h-1l-0.14 0.01c-0.16 0-0.31 0.07-0.42 0.2l-0.62 0.62c-0.21 0.21-0.29 0.49-0.29 0.77s0.08 0.56 0.29 0.77l0.62 0.62c0.21 0.21 0.49 0.29 0.77 0.29s0.56-0.08 0.77-0.29l0.62-0.62c0.21-0.21 0.29-0.49 0.29-0.77s-0.08-0.56-0.29-0.77L11.64 4.21c-0.11-0.13-0.26-0.2-0.42-0.2H11c-0.55 0-1 0.45-1 1s0.45 1 1 1z"/></svg>{/if}
+            {#if quickActionsCollapsed}<svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708 .708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708"/></svg>{:else}<svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M7.646 4.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1-.708 .708L8 5.707l-5.646 5.647a.5.5 0 0 1-.708-.708z"/></svg>{/if}
           </button>
         </div>
         <div class="card-body" class:collapse={quickActionsCollapsed}>
@@ -633,7 +633,7 @@ type="text"
             onblur={(e) => { formatDateInput(e.currentTarget, row); calculateForRow(row, 'fecha', true) }}
            >
           <button class="btn-input-action" onclick={() => clearRow(row)} title="Limpiar campos">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8c0-1.1 0.9-2 2-2h6c1.1 0 2 0.9 2 2v2c0 1.1-0.9 2-2 2H7c-1.1 0-2-0.9-2-2V8zm9 6c0 1.1-0.9 2-2 2H7c-1.1 0-2-0.9-2-2v-6c0-1.1 0.9-2 2-2h6c1.1 0 2 0.9 2 2v6z"/></svg>
+            <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8.086 2.207a2 2 0 0 1 2.828 0l3.879 3.879a2 2 0 0 1 0 2.828l-5.5 5.5A2 2 0 0 1 7.879 15H5.12a2 2 0 0 1-1.414-.586l-2.5-2.5a2 2 0 0 1 0-2.828zm2.121.707a1 1 0 0 0-1.414 0L4.16 7.547l5.293 5.293 4.633-4.633a1 1 0 0 0 0-1.414zM8.746 13.547 3.453 8.254 1.914 9.793a1 1 0 0 0 0 1.414l2.5 2.5a1 1 0 0 0 .707.293H7.88a1 1 0 0 0 .707-.293z"/></svg>
           </button>
           <!-- svelte-ignore a11y_label_has_associated_control -->
           <label class="input-label">Fecha</label>
@@ -667,11 +667,11 @@ type="text"
         <div class="calc-cell btn-cell">
           {#if i === rows.length - 1}
             <button class="btn-add" onclick={() => addRow()} title="Añadir fila (Ctrl+N)"> 
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3h-4v16h8v-3c0-1.1-0.9-2-2-2zM5 17V8c0-1.1-0.9-2-2-2H3c-1.1 0-2 0.9-2 2v12c0 1.1 0.9 2 2 2h2c1.1 0 2-0.9 2-2zm-2 0V8c0-1.1-0.9-2-2-2H3c-1.1 0-2 0.9-2 2v12c0 1.1 0.9 2 2 2h2c1.1 0 2-0.9 2-2z"/></svg>
+              <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16"/><path d="M8 4a.5.5 0 0 1 .5 .5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4"/></svg>
             </button>
           {:else}
             <button class="btn-remove" onclick={() => removeRow(row.id)} title="Eliminar"> 
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4c-1.1 0-2 0.9-2 2v6c0 1.1 0.9 2 2 2h16c1.1 0 2-0.9 2-2v-6c0-1.1-0.9-2-2-2zM6 19c0 1.1 0.9 2 2 2h2c1.1 0 2-0.9 2-2v-2H6v2zM18 19c0 1.1 0.9 2 2 2h2c1.1 0 2-0.9 2-2v-2h-8v2zM6 9c0 1.1 0.9 2 2 2h2c1.1 0 2-0.9 2-2V7c0-1.1-0.9-2-2-2H8c-1.1 0-2 0.9-2 2v2zm6 10c0 1.1 0.9 2 2 2h2c1.1 0 2-0.9 2-2v-6h-8v6zm2-22c0-1.1-0.9-2-2-2H8c-1.1 0-2 0.9-2 2v2c0 1.1 0.9 2 2 2h2c1.1 0 2-0.9 2-2v-2zm14 16c0 1.1-0.9 2-2 2h-2c-1.1 0-2-0.9-2-2v-6h8v6z"/></svg>
+              <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16"/><path d="M4 8a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7A.5.5 0 0 1 4 8"/></svg>
             </button>
           {/if}
         </div>
@@ -688,16 +688,16 @@ type="text"
         <div class="card-body">
           <div class="actions-row">
             <button class="btn-primary" onclick={() => exportXLSX()} title="Descargar en Excel (Ctrl+E)" aria-label="Descargar resultados en formato Excel">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6c-1.1 0-2 0.9-2 2v16c0 1.1 0.9 2 2 2h12c1.1 0 2-0.9 2-2V8l-6-6zm4 14c0 1.1-0.9 2-2 2H8c-1.1 0-2-0.9-2-2V4c0-1.1 0.9-2 2-2h12c1.1 0 2 0.9 2 2v14zM7 9l1.41-1.41L11 9.41V19c0 1.1 0.9 2 2 2h5c-1.1 0-2-0.9-2-2h-1.41l-2.59-2.58L11 14.58V11h1.17l2.59 2.58z"/></svg> XLSX
+              <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.884 6.68a.5.5 0 1 0-.768.64L7.349 10l-2.233 2.68a.5.5 0 0 0 .768.64L8 10.781l2.116 2.54a.5.5 0 0 0 .768-.641L8.651 10l2.233-2.68a.5.5 0 0 0-.768-.64L8 9.219l-2.116-2.54z"/><path d="M14 14V4.5L9.5 0H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2M9.5 3A1.5 1.5 0 0 0 11 4.5h2V14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1h5.5z"/></svg> XLSX
             </button>
             <button class="btn-secondary" onclick={() => copyResults()} title="Copiar resultados" aria-label="Copiar resultados al portapapeles">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5H8c-1.1 0-2 0.9-2 2v14c0 1.1 0.9 2 2 2h8c1.1 0 2-0.9 2-2V7c0-1.1-0.9-2-2-2zM7 7h6v6H7zm4-2c-0.55 0-1 0.45-1 1s0.45 1 1 1 1-0.45 1-1-0.45-1-1-1z"/></svg> Copiar
+              <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1z"/><path d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5zm-3-1A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0z"/></svg> Copiar
             </button>
             <button class="btn-theme" onclick={() => showHolidays = true} title="Ver lista de feriados" aria-label="Abrir lista de feriados">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3h-1V1c-0.55 0-1 0.45-1 1v1H8c-1.1 0-2 0.9-2 2v14c0 1.1 0.9 2 2 2h11c1.1 0 2-0.9 2-2V5c0-1.1-0.9-2-2-2zM5 5h14v2H5zm16 14H5V9h14z"/></svg> Feriados
+              <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M14 0H2a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2M1 3.857C1 3.384 1.448 3 2 3h12c.552 0 1 .384 1 .857v10.286c0 .473-.448 .857-1 .857H2c-.552 0-1-.384-1-.857z"/><path d="M6.5 7a1 1 0 1 0 0-2 1 1 0 0 0 0 2m3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2m3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2m-9 3a1 1 0 1 0 0-2 1 1 0 0 0 0 2m3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2m3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2m3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2m-9 3a1 1 0 1 0 0-2 1 1 0 0 0 0 2m3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2m3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2"/></svg> Feriados
             </button>
             <button class="btn-danger" onclick={() => clearAll()} title="Limpiar todos los campos (Ctrl+L)" aria-label="Limpiar todos los campos de cálculo">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 19c0 1.1 0.9 2 2 2h8c1.1 0 2-0.9 2-2V7c0-1.1-0.9-2-2-2H6c-1.1 0-2 0.9-2 2v12zm2.5-6c0 1.1 0.9 2 2 2h3c1.1 0 2-0.9 2-2v-3c0-1.1-0.9-2-2-2h-3c-1.1 0-2 0.9-2 2zm2.5-4c0-1.1 0.9-2 2-2h3c1.1 0 2-0.9 2-2v-3c0-1.1-0.9-2-2-2h-3c-1.1 0-2 0.9-2 2v3z"/></svg> Limpiar
+              <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m2.5 0a.5.5 0 0 1 .5 .5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0z"/><path d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4zM2.5 3h11V2h-11z"/></svg> Limpiar
             </button>
           </div>
 
@@ -926,20 +926,20 @@ type="text"
     box-sizing: border-box;
   }
 
-  /* Estados de colores para resultados (tokens de estado) */
-  .status-holiday {
+  /* Estados de colores para el input de resultado (tokens de estado) */
+  .result-input.status-holiday {
     background-color: var(--g360-status-holiday-bg) !important;
     border-color: var(--g360-status-holiday) !important;
     color: var(--g360-status-holiday-ink) !important;
   }
 
-  .status-saturday {
+  .result-input.status-saturday {
     background-color: var(--g360-status-saturday-bg) !important;
     border-color: var(--g360-status-saturday) !important;
     color: var(--g360-status-saturday-ink) !important;
   }
 
-  .status-working {
+  .result-input.status-working {
     background-color: var(--g360-status-working-bg) !important;
     border-color: var(--g360-status-working) !important;
     color: var(--g360-status-working-ink) !important;
@@ -1211,8 +1211,8 @@ type="text"
     transform: scale(0.92);
   }
   .btn-remove {
-    background: #ef4444;
-    color: #fff;
+    background: var(--g360-error);
+    color: var(--g360-bg);
     transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
   }
   .btn-remove:hover {
@@ -1549,3 +1549,8 @@ type="text"
     margin-top: 1rem;
   }
 </style>
+
+
+
+
+

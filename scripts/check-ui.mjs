@@ -252,5 +252,55 @@ for (const f of files) {
 check(iconRuleOk, 'falta regla .icon con width, height y fill en src/')
 check(svgViewBoxOk, 'falta viewBox en algún <svg class="icon" de src/')
 
+// (12) gate: fingerprint de paths de <svg class="icon"> en src/**/*.svelte
+const FIXTURE_PATH = ROOT + '/scripts/icon-paths.json'
+let fixture = null
+try { fixture = JSON.parse(read(FIXTURE_PATH)) } catch { /* fixture ausente/inválido → se valida abajo */ }
+function normD(d) { return String(d).replace(/\s/g, '').replace(/["']/g, '') }
+function svgPaths(content) {
+  const out = []
+  for (const m of content.matchAll(/<svg\b[^>]*class\s*=\s*["'][^"']*\bicon\b[^"']*["'][^>]*>([\s\S]*?)<\/svg>/gi)) {
+    const ds = []
+    for (const pm of m[1].matchAll(/<path[^>]*d\s*=\s*["']([^"']*)["']/gi)) ds.push(normD(pm[1]))
+    out.push(ds)
+  }
+  return out
+}
+function fixtureEntryEquals(paths) {
+  if (!Array.isArray(fixture)) return false
+  return fixture.some(entry => {
+    if (!Array.isArray(entry) || entry.length !== paths.length) return false
+    return entry.every((d, i) => normD(d) === paths[i])
+  })
+}
+const ICON_GATE_FAILS = []
+let iconSvgCount = 0
+for (const f of files) {
+  const low = f.toLowerCase()
+  if (!low.endsWith('.svelte')) continue
+  if (low.endsWith('scripts/check-ui.mjs')) continue
+  const content = read(f)
+  for (const m of content.matchAll(/<svg\b[^>]*class\s*=\s*["'][^"']*\bicon\b[^"']*["'][^>]*>([\s\S]*?)<\/svg>/gi)) {
+    iconSvgCount++
+    const openTag = m[0].split('>')[0] + '>'
+    const vbM = openTag.match(/viewBox\s*=\s*["']([^"']*)["']/i)
+    if (!vbM) { ICON_GATE_FAILS.push(`${f}: <svg class="icon" sin viewBox`); continue }
+    const paths = svgPaths('<svg class="icon">' + m[1] + '</svg>')[0]
+    if (!fixtureEntryEquals(paths)) {
+      ICON_GATE_FAILS.push(`${f}: <svg class="icon" no matchea ninguna entrada del fixture (paths=${paths.length})`)
+    }
+  }
+}
+if (!Array.isArray(fixture) || fixture.length === 0) {
+  ICON_GATE_FAILS.push('scripts/icon-paths.json: ausente, vacío o no es un array (generalo desde los oficiales de %TEMP%\\g360-iconcache)')
+} else {
+  const emptyEntry = fixture.some(e => !Array.isArray(e) || e.length === 0)
+  if (emptyEntry) ICON_GATE_FAILS.push('scripts/icon-paths.json: al menos una entrada no tiene paths')
+}
+if (iconSvgCount === 0) {
+  ICON_GATE_FAILS.push('no se encontró ningún <svg class="icon"> en src/**/*.svelte')
+}
+for (const msg of ICON_GATE_FAILS) { check(false, 'FAIL: ' + msg) }
+if (ICON_GATE_FAILS.length > 0) fail += ICON_GATE_FAILS.length
 console.log(fail === 0 ? 'check:ui OK' : `check:ui FALLO ${fail} error(es)`)
 process.exit(fail === 0 ? 0 : 1)

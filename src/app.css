@@ -74,8 +74,8 @@ body {
 }
 
 .btn-danger {
-  background: var(--g360-status-holiday);
-  color: var(--g360-status-on);
+  background: var(--g360-error);
+  color: var(--g360-bg);
   border: none;
   border-radius: var(--g360-radius-md);
   padding: var(--g360-space-sm) var(--g360-space-md);
