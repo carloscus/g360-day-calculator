@@ -9,8 +9,8 @@ const STATIC_ASSETS = [
 ]
 
 // g360-precache:build — en dev queda vacío; el build inyecta la lista real de assets hasheados
-const BUILD_ASSETS = ["./","./favicon.svg","./feriados.json","./g360-assets/index-CtxBLMd4.css","./g360-assets/index-DzaDLp90.js","./g360-manifest.json","./g360-signature.js","./index.html"] // g360-precache:build
-const BUILD_ASSETS = ["./","./favicon.svg","./feriados.json","./g360-assets/index-CtxBLMd4.css","./g360-assets/index-DzaDLp90.js","./g360-manifest.json","./g360-signature.js","./index.html"] // g360-precache:build
+const BUILD_ASSETS = ["./","./favicon.svg","./feriados.json","./g360-assets/index-DQbDq4uF.css","./g360-assets/index-Wkfl-PAk.js","./g360-manifest.json","./g360-signature.js","./index.html"] // g360-precache:build
+const BUILD_ASSETS = ["./","./favicon.svg","./feriados.json","./g360-assets/index-DQbDq4uF.css","./g360-assets/index-Wkfl-PAk.js","./g360-manifest.json","./g360-signature.js","./index.html"] // g360-precache:build
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
