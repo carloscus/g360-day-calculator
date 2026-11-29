@@ -97,6 +97,70 @@ check(!/light-dark\(/.test(tokenClean), 'g360-tokens.css contiene light-dark(')
 check(!/data-theme/.test(tokenClean), 'g360-tokens.css contiene data-theme')
 
 // (7) contraste >= 4.5 (muestra clave)
+// (7.1) gate: los 3 colores de estado deben diferenciarse >=60° de tono (aditivo)
+const THEMES = [':root', 'html.dark']
+const STATUS_TOOLS = ['--g360-status-holiday', '--g360-status-saturday', '--g360-status-working']
+function resolveColor(tokName) {
+  // Sustituye var(--g360-X) por su valor declarado en tokens.css; si es directo, úsalo tal cual.
+  const m = tokName.match(/^var\(--g360-([a-z0-9-]+)\)$/)
+  if (m) {
+    const direct = tokenText.match(new RegExp(`--g360-${m[1]}\\s*:\\s*([^;]+)`))
+    return direct ? direct[1].trim() : null
+  }
+  return tokName
+}
+function parseHex(v) {
+  v = v.trim().replace(/\s+/g, '')
+  const h = v.startsWith('#') ? v.slice(1) : v
+  const n = parseInt(h, 16)
+  if (!h || isNaN(n)) return null
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255]
+}
+function hueDeg(r, g, b) {
+  r /= 255; g /= 255; b /= 255
+  const max = Math.max(r, g, b), min = Math.min(r, g, b), d = max - min
+  if (d === 0) return null
+  let h
+  if (max === r) h = ((g - b) / d) % 6
+  else if (max === g) h = (b - r) / d + 2
+  else h = (r - g) / d + 4
+  h = Math.round(h * 60)
+  if (h < 0) h += 360
+  return h
+}
+function themeTokenValues(themeSel) {
+  const out = {}
+  for (const tok of STATUS_TOOLS) {
+    const decl = tokenText.match(new RegExp(themeSel + '[\\s\\S]*?' + tok + '\\s*:\\s*([^;]+)', 'i'))
+    if (!decl) { out[tok] = null; continue }
+    const v = resolveColor(decl[1].trim())
+    out[tok] = v
+  }
+  return out
+}
+for (const theme of THEMES) {
+  const vals = themeTokenValues(theme)
+  const hues = {}
+  for (const tok of STATUS_TOOLS) {
+    const rgb = parseHex(vals[tok])
+    if (!rgb) { check(false, `${theme} ${tok}: color no reconocible "${vals[tok]}"`); continue }
+    hues[tok] = hueDeg(...rgb)
+  }
+  const names = Object.keys(hues)
+  let minDiff = Infinity
+  for (let i = 0; i < names.length; i++) {
+    for (let j = i + 1; j < names.length; j++) {
+      const a = hues[names[i]], b = hues[names[j]]
+      if (a == null || b == null) continue
+      const d = Math.abs(a - b)
+      const circ = Math.min(d, 360 - d)
+      minDiff = Math.min(minDiff, circ)
+    }
+  }
+  if (minDiff === Infinity) minDiff = null
+  console.log(`Tonos ${theme}: ` + names.map(t => `${t.split('--g360-status-')[1]}=${hues[t] != null ? Math.round(hues[t]) : '?'}`).join(', ') + ` | par mínimo ${minDiff != null ? minDiff.toFixed(0) + '°' : 'n/a'}`)
+  check(minDiff != null && minDiff >= 60, `${theme}: tono mínimo entre estados = ${minDiff != null ? minDiff.toFixed(0) + '°' : 'n/a'} (requiere >=60°)`)
+}
 function lum(c) {
   c = c.trim()
   if (c.startsWith('#')) {
@@ -112,7 +176,7 @@ function contrast(a, b) {
   const L2 = 0.2126 * lb[0] + 0.7152 * lb[1] + 0.0722 * lb[2]
   return (Math.max(L1, L2) + 0.05) / (Math.min(L1, L2) + 0.05)
 }
-const pares = [['#047857','#ffffff'],['#00d084','#06281c'],['#dc2626','#ffffff'],['#b45309','#ffffff'],['#15803d','#ffffff']]
+const pares = [['#047857','#ffffff'],['#00d084','#06281c'],['#dc2626','#ffffff'],['#2563eb','#ffffff'],['#60a5fa','#151e2e'],['#15803d','#ffffff']]
 for (const [f, b] of pares) {
   const c = contrast(f, b)
   check(c != null && c >= 4.5, `contraste ${f}/${b} = ${c ? c.toFixed(2) : 'n/a'} < 4.5`)

@@ -25,7 +25,7 @@
   --g360-info: #0369a1;
 
   --g360-status-holiday: var(--g360-error);
-  --g360-status-saturday: var(--g360-warning);
+  --g360-status-saturday: #2563eb;
   --g360-status-working: var(--g360-success);
   --g360-status-on: #ffffff;
   --g360-status-holiday-ink: #b91c1c;
@@ -83,7 +83,7 @@ html.dark {
   --g360-info: #3b82f6;
 
   --g360-status-holiday: var(--g360-error);
-  --g360-status-saturday: var(--g360-warning);
+  --g360-status-saturday: #60a5fa;
   --g360-status-working: var(--g360-success);
   --g360-status-on: #0b1220;
   --g360-status-holiday-ink: #f87171;
