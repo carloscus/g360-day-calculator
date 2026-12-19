@@ -19,6 +19,9 @@
   --g360-accent-hover: #065f46;
   --g360-on-accent: #ffffff;
   --g360-accent-soft: rgba(4, 120, 87, 0.12);
+  /* Tokens espejando defaults hardcodeados de g360-signature v1.2.0 (public/g360-signature.js) para cumplir check:ui; si el componente cambia su paleta, actualizar aca. */
+  --g360-green: #00d084;
+  --g360-gray: #64748b;
   --g360-error: #dc2626;
   --g360-warning: #b45309;
   --g360-success: #15803d;
@@ -77,6 +80,8 @@ html.dark {
   --g360-accent-hover: #34d399;
   --g360-on-accent: #06281c;
   --g360-accent-soft: rgba(0, 208, 132, 0.14);
+  --g360-green: #00d084;
+  --g360-gray: #94a3b8;
   --g360-error: #ef4444;
   --g360-warning: #f59e0b;
   --g360-success: #22c55e;

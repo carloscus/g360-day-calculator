@@ -1,59 +1,66 @@
-const G360_SIGNATURE_STYLES = `
-:host {
-  display: inline-block;
-  opacity: 0.4;
-  transition: opacity 0.3s ease;
-}
-:host(:hover) {
-  opacity: 1;
-}
-.container {
-  display: flex;
+/**
+ * g360-signature v1.2.0
+ * Web component para branding G360 - Sin Shadow DOM
+ */
+
+const G360_SIGNATURE_CSS = `
+.g360-signature {
+  display: inline-flex;
   align-items: center;
   gap: 4px;
   height: 18px;
   font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
-  font-weight: normal;
   font-size: 12px;
   line-height: 1;
+  opacity: 0.4;
+  transition: opacity 0.3s ease;
+  cursor: default;
+  --g360-green: #00d084;
+  --g360-gray: #64748b;
 }
-.isotype-wrapper {
+.g360-signature:hover {
+  opacity: 1;
+}
+.g360-signature .g360-iw {
   display: flex;
   align-items: center;
   gap: 1px;
   height: 100%;
 }
-.isotype {
+.g360-signature .g360-iso {
   display: flex;
   flex-direction: column;
   justify-content: center;
   gap: 2px;
   height: 100%;
 }
-.dot {
+.g360-signature .g360-d {
   width: 4px;
   height: 4px;
   border-radius: 50%;
 }
-.dot-top { background: var(--g360-muted); }
-.dot-mid { background: var(--g360-accent); }
-.dot-bottom { background: var(--g360-muted); }
-.chevron {
-  color: var(--g360-accent);
+.g360-signature .g360-dt { background: var(--g360-gray); }
+.g360-signature .g360-dm { background: var(--g360-green); }
+.g360-signature .g360-db { background: var(--g360-gray); }
+.g360-signature .g360-ch {
+  color: var(--g360-green);
   width: 20px;
   height: 20px;
 }
-.text {
-  color: var(--g360-muted);
+.g360-signature .g360-t {
+  color: var(--g360-gray);
   letter-spacing: 0.5px;
 }
-.version {
-  color: var(--g360-muted);
+.g360-signature .g360-v {
+  color: var(--g360-gray);
   opacity: 0.7;
 }
-.separator {
-  color: var(--g360-muted);
+.g360-signature .g360-s {
+  color: var(--g360-gray);
   opacity: 0.5;
+}
+@media (prefers-color-scheme: dark) {
+  .g360-signature { --g360-gray: #94a3b8; }
 }
 `;
 
@@ -64,15 +71,23 @@ class G360Signature extends HTMLElement {
 
   constructor() {
     super();
-    this.attachShadow({ mode: 'open' });
   }
 
   connectedCallback() {
+    this._injectStyles();
     this.render();
   }
 
   attributeChangedCallback() {
     this.render();
+  }
+
+  _injectStyles() {
+    if (document.getElementById('g360-signature-css')) return;
+    const style = document.createElement('style');
+    style.id = 'g360-signature-css';
+    style.textContent = G360_SIGNATURE_CSS;
+    document.head.appendChild(style);
   }
 
   get mode() {
@@ -86,32 +101,30 @@ class G360Signature extends HTMLElement {
   render() {
     const isOwn = this.mode === 'own';
     const mainText = isOwn ? 'G360 by ccusi' : 'powered by G360';
-    
-    const safeVersion = this.version.replace(/[^a-zA-Z0-9._-]/g, '');
-    const versionHtml = safeVersion 
-      ? `<span class="separator">></span><span class="version">${safeVersion}</span>` 
+
+    const versionHtml = this.version
+      ? `<span class="g360-s">&gt;</span><span class="g360-v">${this.version}</span>`
       : '';
 
-    this.shadowRoot.innerHTML = `
-      <style>${G360_SIGNATURE_STYLES}</style>
-      <div class="container">
-        <div class="isotype-wrapper">
-          <div class="isotype">
-            <div class="dot dot-top"></div>
-            <div class="dot dot-mid"></div>
-            <div class="dot dot-bottom"></div>
-          </div>
-          <svg class="chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    this.innerHTML = `
+      <span class="g360-signature">
+        <span class="g360-iw">
+          <span class="g360-iso">
+            <span class="g360-d g360-dt"></span>
+            <span class="g360-d g360-dm"></span>
+            <span class="g360-d g360-db"></span>
+          </span>
+          <svg class="g360-ch" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="6 4 14 10 6 16"></polyline>
           </svg>
-        </div>
-        <span class="text">${mainText}</span>
+        </span>
+        <span class="g360-t">${mainText}</span>
         ${versionHtml}
-      </div>
+      </span>
     `;
   }
 }
 
-customElements.define('g360-signature', G360Signature);
-
-export default G360Signature;
+if (!customElements.get('g360-signature')) {
+  customElements.define('g360-signature', G360Signature);
+}
